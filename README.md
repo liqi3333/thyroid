@@ -26,6 +26,33 @@ It now provides two separate web entry points:
 - **PC web version**: preserves the original desktop-style layout
 - **Mobile web version**: a separate `mobile.html` optimized for phone browsers
 
+The latest update is **v2.2.0**, synchronized with **ATA 2025**, **NCCN 2025-2026**, and **CSCO/CACA 2025**, with a redesigned interface and dynamic-response-driven follow-up.
+
+## What's new in v2.2.0
+
+### Interface Redesign
+- New visual system with design tokens, refined cards, badges, and section styling
+- One-click preset demo scenarios for common clinical cases
+- Collapse/expand all inputs, toast notifications, and a cleaner export settings modal
+- Word/Excel export, copy output, and reset to defaults
+
+### 2025 Guideline Sync
+- Follow-up content synchronized with **ATA 2025 dynamic response stratification**, plus NCCN 2025-2026 and CSCO/CACA 2025
+- DTC surveillance & numeric targets table driven by dynamic response (Tg/TgAb, TSH targets adjusted for cardio-bone risk)
+- ATA 2025 de-escalation: routine RAI omitted in low-risk DTC; active surveillance restricted to intrathyroidal low-risk cT1a (≤1 cm) N0 M0
+- Strict surgery-linked rules: lobectomy vs total thyroidectomy govern Tg interpretation, RAI eligibility, and TSH suppression targets
+
+### Histology-Specific Pathways
+- Auto-adapts AJCC 8th staging rules for DTC / MTC / ATC, with T0 and aggressive-variant (oncocytic / poorly differentiated) support
+- **MTC**: mandatory pre-op pheochromocytoma/MEN2 exclusion red line; baseline calcitonin + CEA; RET inhibitors (selpercatinib/pralsetinib) first-line, MKIs (vandetanib/cabozantinib/anlotinib) thereafter
+- **ATC**: same-day airway/vocal-cord/swallowing evaluation with urgent MDT; rapid molecular testing; BRAF-mutant dabrafenib + trametinib (incl. neoadjuvant conversion window); NTRK fusion larotrectinib/entrectinib
+- **RAIR-DTC**: no systemic drug without structural progression; 1L lenvatinib (or sorafenib/donafenib), 2L cabozantinib; stop futile RAI
+
+### Safety & Staging Rules
+- Critical safety red lines and input-conflict alerts
+- Core staging rules with authoritative references section
+- Tumor doubling-time calculation (<6 months flags aggressive behavior)
+
 ## Screenshots
 
 <p align="center">
@@ -44,7 +71,8 @@ It now provides two separate web entry points:
 
 ## Why this project is useful
 
-- Fast AJCC 8th edition thyroid cancer staging lookup
+- Fast AJCC 8th edition thyroid cancer staging lookup for DTC, MTC, and ATC
+- ATA 2025 dynamic-response-driven follow-up with numeric Tg/TSH targets
 - Treatment planning and follow-up suggestions in the same screen
 - No backend, no installation required for web usage
 - Can be opened online or downloaded as a standalone HTML file
@@ -64,8 +92,8 @@ The repository currently ships these forms:
 
 - `index.html`, original PC web version
 - `mobile.html`, mobile web entry kept in sync with the latest bilingual follow-up build
-- Release asset: `Thyroid-TNM-Tool-2.1.0.html`
-- Release asset: `Thyroid-TNM-Tool-mobile-2.1.0.html`
+- Release asset: `Thyroid-TNM-Tool-2.2.0.html`
+- Release asset: `Thyroid-TNM-Tool-mobile-2.2.0.html`
 
 ## Quick Start
 
@@ -91,8 +119,8 @@ npm run build:html
 Build outputs:
 
 ```text
-dist-html/Thyroid-TNM-Tool-2.1.0.html
-dist-html/Thyroid-TNM-Tool-mobile-2.1.0.html
+dist-html/Thyroid-TNM-Tool-2.2.0.html
+dist-html/Thyroid-TNM-Tool-mobile-2.2.0.html
 ```
 
 ## Product highlights
@@ -110,14 +138,14 @@ dist-html/Thyroid-TNM-Tool-mobile-2.1.0.html
 This repository includes GitHub Actions workflows for delivery automation.
 
 - Push to `main`: build validation and upload HTML artifacts
-- Push a tag such as `v2.1.0`: generate desktop and mobile standalone HTML files, then publish them to GitHub Releases
+- Push a tag such as `v2.2.0`: generate desktop and mobile standalone HTML files, then publish them to GitHub Releases
 - GitHub Pages serves both `index.html` and `mobile.html`
 
 Example:
 
 ```bash
-git tag v2.1.0
-git push origin v2.1.0
+git tag v2.2.0
+git push origin v2.2.0
 ```
 
 ## Project structure

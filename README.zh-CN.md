@@ -26,6 +26,33 @@ Thyroid TNM Tool 现在不只是一个单文件 HTML，而是已经整理成一�
 - **PC 网页版**：保留原始桌面布局与阅读体验
 - **手机版网页**：单独的 `mobile.html`，专门为手机浏览器优化
 
+本次最新更新为 **v2.2.0**，同步 **ATA 2025**、**NCCN 2025-2026** 与 **CSCO/CACA 2025**，界面全面重新设计，随访由动态疗效反应驱动。
+
+## v2.2.0 更新亮点
+
+### 界面重构
+- 全新视觉系统：设计令牌、精致卡片、徽章与分节样式
+- 一键预设演示场景，快速加载常见临床病例
+- 输入区一键折叠/展开、Toast 提示、更整洁的导出设置弹窗
+- 支持 Word/Excel 导出、复制输出与重置默认
+
+### 2025 指南同步
+- 随访内容同步 **ATA 2025 动态疗效反应分层**，并参考 NCCN 2025-2026 与 CSCO/CACA 2025
+- DTC 随访与数值目标表：由动态疗效反应驱动（Tg/TgAb、TSH 目标按心骨风险调整）
+- ATA 2025 降阶梯：低危 DTC 不常规 RAI；主动监测仅限腺内低危 cT1a（≤1 cm）N0 M0
+- 术式严格联动：腺叶切除与全甲状腺切除分别决定 Tg 解读、RAI 适应证与 TSH 抑制目标
+
+### 分病理类型路径
+- 自动适配 DTC / MTC / ATC 的 AJCC 第 8 版分期规则，支持 T0 与侵袭性亚型（嗜酸细胞/低分化）
+- **MTC**：术前嗜铬细胞瘤/MEN2 排除红线；基线降钙素 + CEA；RET 抑制剂（塞普替尼/普拉替尼）一线，多靶点药物（凡德他尼/卡博替尼/安罗替尼）随后
+- **ATC**：当天评估气道/声带/吞咽并启动急症 MDT；快速分子检测；BRAF 突变首选达拉非尼 + 曲美替尼（含新辅助转化窗口）；NTRK 融合用拉罗替尼/恩曲替尼
+- **RAIR-DTC**：无结构进展不启动全身药物；一线仑伐替尼（或索拉非尼/多纳非尼），二线卡博替尼；停止无效 RAI
+
+### 安全与分期规则
+- 关键安全红线与输入冲突警告
+- 核心分期规则与权威参考文献板块
+- 肿瘤倍增时间计算（<6 个月提示高进展风险）
+
 ## 网页版截图
 
 <p align="center">
@@ -44,7 +71,8 @@ Thyroid TNM Tool 现在不只是一个单文件 HTML，而是已经整理成一�
 
 ## 这个项目现在有什么价值
 
-- 可快速查看甲状腺癌 AJCC 第 8 版 TNM 分期
+- 可快速查看甲状腺癌 AJCC 第 8 版 TNM 分期（DTC/MTC/ATC 自动适配）
+- ATA 2025 动态疗效反应驱动的随访，含 Tg/TSH 数值目标
 - 在同一页面查看治疗计划与随访建议
 - 无需后端，无需安装，网页可直接打开
 - 既可在线使用，也可下载独立 HTML 离线打开
@@ -64,8 +92,8 @@ Thyroid TNM Tool 现在不只是一个单文件 HTML，而是已经整理成一�
 
 - `index.html`，PC 原版网页
 - `mobile.html`，与最新双语随访版本保持同步的手机入口
-- Release 附件：`Thyroid-TNM-Tool-2.1.0.html`
-- Release 附件：`Thyroid-TNM-Tool-mobile-2.1.0.html`
+- Release 附件：`Thyroid-TNM-Tool-2.2.0.html`
+- Release 附件：`Thyroid-TNM-Tool-mobile-2.2.0.html`
 
 ## 快速开始
 
@@ -91,8 +119,8 @@ npm run build:html
 构建产物：
 
 ```text
-dist-html/Thyroid-TNM-Tool-2.1.0.html
-dist-html/Thyroid-TNM-Tool-mobile-2.1.0.html
+dist-html/Thyroid-TNM-Tool-2.2.0.html
+dist-html/Thyroid-TNM-Tool-mobile-2.2.0.html
 ```
 
 ## 产品亮点
@@ -110,14 +138,14 @@ dist-html/Thyroid-TNM-Tool-mobile-2.1.0.html
 仓库已内置 GitHub Actions 自动化交付流程。
 
 - 推送到 `main`：执行构建检查，并上传 HTML artifact
-- 推送形如 `v2.1.0` 的标签：自动生成 PC + 手机版独立 HTML，并发布到 GitHub Releases
+- 推送形如 `v2.2.0` 的标签：自动生成 PC + 手机版独立 HTML，并发布到 GitHub Releases
 - GitHub Pages 同时托管 `index.html` 与 `mobile.html`
 
 示例：
 
 ```bash
-git tag v2.1.0
-git push origin v2.1.0
+git tag v2.2.0
+git push origin v2.2.0
 ```
 
 ## 项目结构

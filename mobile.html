@@ -1,188 +1,1222 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
-  <title>甲状腺癌 AJCC8 分期与随访用药参考工具 · Bilingual</title>
-  <style>
-    :root {
-      --ink:#0b2b3d; --text:#143846; --muted:#607f8d; --brand:#1e7e83; --brand-dark:#0c5b62;
-      --line:#d7e5ec; --soft:#eef6f9; --panel:#fbfdfe; --warn:#8a4f00; --danger:#8a2532; --ok:#236044;
-      --shadow:0 12px 30px rgba(0,20,40,.08);
-    }
-    *{box-sizing:border-box;margin:0}
-    body{background:linear-gradient(160deg,#f4f9fc 0%,#eef5f8 100%);color:var(--text);font-family:'Segoe UI','Roboto','PingFang SC','Microsoft YaHei',system-ui,sans-serif;line-height:1.55;min-height:100vh;padding:22px}
-    .card{width:min(1180px,100%);margin:0 auto;background:white;border:1px solid #e2edf2;border-radius:28px;box-shadow:var(--shadow);padding:28px 26px 34px}
-    .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
-    h1{font-size:clamp(1.55rem,2.5vw,2.15rem);font-weight:750;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
-    .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;background:#d8e7ee;color:#194a59;font-size:.86rem;font-weight:750;white-space:nowrap}
-    .subhead{border-left:5px solid var(--brand);background:var(--soft);border-radius:0 16px 16px 0;padding:12px 16px;color:#305d70;margin:14px 0 22px}
-    .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-    .btn{border:1px solid var(--brand);background:white;color:var(--brand-dark);border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-    .btn:hover{background:var(--brand);color:white;transform:translateY(-1px)}
-    .btn.primary{background:var(--brand);color:white}.btn.primary:hover{background:var(--brand-dark)}
-    .btn.secondary-on{background:#173c4b;color:white;border-color:#173c4b}
-    .grid-panel{display:grid;grid-template-columns:repeat(3,minmax(185px,1fr));gap:18px 20px;margin-bottom:22px}
-    .select-group label{display:block;margin-bottom:7px;color:#1b5268;font-size:.79rem;font-weight:850;text-transform:uppercase;letter-spacing:.04em}
-    select{width:100%;min-height:48px;padding:11px 42px 11px 14px;border:1.5px solid #cbdde5;border-radius:20px;color:#103845;background:white;font-size:1rem;font-weight:650;cursor:pointer;appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%231e7e83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
-    select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(30,126,131,.15)}
-    select:disabled{background-color:#f1f6f8;color:#7a94a2;cursor:not-allowed}
-    .stage-result{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(320px,1.4fr);gap:22px;background:linear-gradient(105deg,#e2f0f5 0%,#d4e9ef 100%);border:1px solid #b8d4de;border-radius:24px;padding:24px;margin:10px 0 20px}
-    .stage-badge{display:inline-block;background:var(--ink);color:white;border-radius:999px;padding:5px 16px;font-weight:850;font-size:.86rem;letter-spacing:.05em;margin-bottom:10px}
-    .stage-value{color:#0a3342;font-size:clamp(3rem,8vw,4.4rem);font-weight:850;line-height:1.05;margin:5px 0}.stage-desc{font-weight:700;color:#1a4b5e;margin-top:6px}
-    .pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.72);border-radius:999px;color:#1d5569;padding:6px 13px;font-weight:750;font-size:.92rem}
-    .summary-box{background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.72);border-radius:20px;padding:15px 16px}.summary-box h3{color:#123f50;font-size:1.05rem;margin-bottom:8px}.summary-box ul{padding-left:20px}.summary-box li{margin:5px 0}
-    .section{border:1px solid var(--line);background:#fbfdfe;border-radius:22px;overflow:hidden;margin-top:16px}.section-header{background:#eaf2f6;border-bottom:1px solid #d5e4eb;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;user-select:none}.section-header h2{font-size:1.17rem;color:#123f50;display:flex;gap:8px;align-items:center}.section-content{max-height:0;overflow:hidden;transition:max-height .35s ease;background:white}.section-content.open{max-height:7000px}.section-body{padding:20px}
-    .panel-grid{display:grid;grid-template-columns:repeat(2,minmax(290px,1fr));gap:16px}.mini-card{border:1px solid #d7e5ec;border-radius:18px;padding:16px 18px;background:#fbfdfe}.mini-card.full{grid-column:1/-1}.mini-card h3{font-size:1.05rem;color:#0b4b5e;margin-bottom:10px}.mini-card ul{padding-left:20px}.mini-card li{margin:7px 0}.mini-card.warn-box{border-left:5px solid #c47b00;background:#fff8ec;color:#573800}.mini-card.danger-box{border-left:5px solid #b43f4f;background:#fff1f3;color:#61232b}
-    table.data-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #d7e5ec;border-radius:14px;overflow:hidden;background:white;font-size:.93rem} .data-table th{background:#eaf4f7;color:#153f50;text-align:left;font-weight:850;padding:10px 11px;border-bottom:1px solid #d7e5ec}.data-table td{padding:10px 11px;vertical-align:top;border-bottom:1px solid #e6eff4}.data-table tr:last-child td{border-bottom:0}.data-table td:first-child{font-weight:750;color:#153f50;width:33%}
-    .main-value{font-weight:850;color:#0b2b3d}.small-note{font-size:.78rem;color:#5a7785;line-height:1.45;margin-top:8px;padding-top:8px;border-top:1px dashed #c6d8e0}.explain{display:none}.show-explain .explain{display:block}.explain-toggle-row{display:flex;justify-content:flex-end;margin:-4px 0 12px}.refs{margin-top:24px;border:1px dashed #b8d0dc;background:#fbfdfe;border-radius:18px;padding:15px 18px;font-size:.88rem;color:#3f6576}.refs ul{padding-left:20px;margin-top:6px}.refs a{color:#0b6972}.footnote{margin-top:14px;color:#5b8393;font-size:.78rem;text-align:right}.print-only{display:none}.muted{color:var(--muted);font-size:.88rem}
-    @media(max-width:940px){body{padding:12px}.card{padding:20px 16px 26px;border-radius:22px}.topbar{flex-direction:column}.actions{justify-content:flex-start}.grid-panel{grid-template-columns:1fr}.stage-result{grid-template-columns:1fr}.panel-grid{grid-template-columns:1fr}.mini-card.full{grid-column:auto}}
-    @media print{@page{size:A4;margin:12mm}body{background:white;padding:0;color:black}.card{box-shadow:none;border:none;width:100%;padding:0}.no-print,.actions,.grid-panel,.collapse-icon{display:none!important}.print-only{display:block}.section{break-inside:avoid;border-color:#bbb}.section-header{cursor:default;background:#f2f2f2}.section-content{max-height:none!important;display:block!important;overflow:visible}.stage-result{border:1px solid #999;background:white!important;break-inside:avoid}.mini-card,.summary-box,.refs,table.data-table{border-color:#aaa;background:white;break-inside:avoid}.explain{display:block!important}.small-note{font-size:.72rem;color:#444}a{color:black;text-decoration:none}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>甲状腺癌 AJCC8 分期·ATA 2025 动态随访与用药决策支持 v2.2.0</title>
+    <style>
+        :root {
+            --bg-page: #f3f7f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f4fafb;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #e6f6f5;
+            --primary-border: #bfe3df;
+            --text-main: #0f2933;
+            --text-secondary: #3b5864;
+            --text-muted: #647d88;
+            --border-soft: #dce8ed;
+            --success: #157347;
+            --success-bg: #eaf7f0;
+            --success-border: #b7e4cb;
+            --warn: #9a6700;
+            --warn-bg: #fff8e1;
+            --warn-border: #f3d58d;
+            --danger: #b42318;
+            --danger-bg: #fef3f2;
+            --danger-border: #fecdca;
+            --info: #1d4ed8;
+            --info-bg: #eff6ff;
+            --info-border: #bfdbfe;
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --shadow-card: 0 10px 30px rgba(15, 41, 51, 0.06), 0 1px 3px rgba(15, 41, 51, 0.04);
+            --shadow-sm: 0 2px 8px rgba(15, 41, 51, 0.05);
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: linear-gradient(180deg, #e8f4f5 0%, var(--bg-page) 280px);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+            padding: 18px 16px 48px;
+            color: var(--text-main);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1220px; margin: 0 auto; }
+
+        /* Header */
+        .app-header {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--primary-border);
+            padding: 22px 24px 18px;
+            margin-bottom: 18px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        .brand-icon {
+            width: 42px; height: 42px; border-radius: 14px;
+            background: linear-gradient(135deg, #14968c, #0c5e58);
+            color: #fff; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25); flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: 1.46rem; font-weight: 700; color: var(--text-main);
+            letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+
+        .version-pill {
+            font-size: 0.76rem; background: var(--primary-light); color: var(--primary-dark);
+            border: 1px solid var(--primary-border); padding: 3px 10px; border-radius: 999px;
+            font-weight: 600; letter-spacing: 0.02em;
+        }
+
+        .subhead {
+            font-size: 0.88rem; color: var(--text-secondary); margin-top: 12px;
+            background: var(--bg-subtle); border-left: 3.5px solid var(--primary);
+            border-radius: 0 10px 10px 0; padding: 10px 14px;
+        }
+
+        /* Toolbar & Segmented Controls */
+        .toolbar {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px;
+            border-top: 1px solid #e6f0f2;
+        }
+
+        .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .segmented {
+            display: inline-flex; background: #e8f2f3; padding: 3px;
+            border-radius: 999px; border: 1px solid #cbe0e2;
+        }
+        .segmented button {
+            border: none; background: transparent; color: var(--text-secondary);
+            font-size: 0.8rem; font-weight: 600; padding: 5px 13px; border-radius: 999px;
+            cursor: pointer; transition: var(--transition);
+        }
+        .segmented button.active {
+            background: var(--primary); color: #fff;
+            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #fff; border: 1px solid #bfd8dc; color: var(--primary-dark);
+            padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; transition: var(--transition); user-select: none; white-space: nowrap;
+        }
+        .btn:hover { background: var(--primary-light); border-color: var(--primary); transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        .btn.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .btn.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+        .btn.btn-ghost { border-color: var(--border-soft); color: var(--text-secondary); }
+        .btn.btn-ghost:hover { border-color: #cbd5e1; background: #f8fafc; color: var(--text-main); }
+        .btn.active-toggle { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+
+        .preset-bar {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin-top: 12px; font-size: 0.8rem; color: var(--text-muted);
+        }
+        .preset-chip {
+            background: #fff; border: 1px dashed #a7cfc9; color: var(--primary-dark);
+            padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+            cursor: pointer; transition: var(--transition);
+        }
+        .preset-chip:hover { background: var(--primary-light); border-style: solid; border-color: var(--primary); }
+
+        /* Stage Summary Banner */
+        .stage-result {
+            border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 18px;
+            border: 1px solid var(--primary-border); box-shadow: var(--shadow-card);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .stage-result.stage-I { background: linear-gradient(120deg, #e7f6f5 0%, #d4eeec 100%); border-color: #a9d9d4; }
+        .stage-result.stage-II { background: linear-gradient(120deg, #eef6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+        .stage-result.stage-III { background: linear-gradient(120deg, #fff4e5 0%, #fde0b8 100%); border-color: #f3bd75; }
+        .stage-result.stage-IV { background: linear-gradient(120deg, #fde8eb 0%, #f5c2ca 100%); border-color: #e08d9a; }
+
+        .stage-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(15, 41, 51, 0.88); color: #fff;
+            font-weight: 700; font-size: 0.76rem; padding: 4px 12px;
+            border-radius: 999px; letter-spacing: 0.03em; margin-bottom: 8px;
+        }
+        .stage-value { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: #0a2630; letter-spacing: -0.02em; }
+        .stage-desc { font-size: 0.92rem; color: #1c4654; margin-top: 6px; font-weight: 600; }
+        .pill-row { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .pill {
+            font-size: 0.84rem; background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(0, 0, 0, 0.08); padding: 6px 12px;
+            border-radius: 999px; color: #143642; font-weight: 600;
+        }
+        .pill.good { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+        .pill.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+        .pill.bad { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+        /* Collapsible Input Sections */
+        .section-block {
+            background: var(--bg-card); border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+            padding: 16px 20px 18px; margin-bottom: 14px; transition: var(--transition);
+        }
+        .section-block:hover { border-color: var(--primary-border); }
+        .section-title {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; cursor: pointer; user-select: none;
+            padding-bottom: 12px; border-bottom: 1px solid #ebf3f5; margin-bottom: 14px;
+        }
+        .section-block.collapsed .section-title { padding-bottom: 0; border-bottom: none; margin-bottom: 0; }
+        .section-block.collapsed .section-body { display: none; }
+        .section-title-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .section-num {
+            width: 24px; height: 24px; border-radius: 8px;
+            background: var(--primary-light); color: var(--primary-dark);
+            font-size: 0.8rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .section-title strong { color: var(--text-main); font-size: 1rem; }
+        .section-title .muted { color: var(--text-muted); font-size: 0.82rem; }
+        .section-chevron {
+            font-size: 0.82rem; color: var(--primary-dark); font-weight: 700;
+            padding: 3px 10px; border-radius: 999px; background: var(--primary-light);
+        }
+
+        .grid-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px 16px; }
+        .select-group { display: flex; flex-direction: column; }
+        .select-group label {
+            font-size: 0.76rem; font-weight: 700; color: var(--primary-dark);
+            margin-bottom: 5px; letter-spacing: 0.02em;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .new-tag {
+            font-size: 0.65rem; background: #e0f2fe; color: #0369a1;
+            padding: 1px 6px; border-radius: 999px; font-weight: 700;
+        }
+
+        select, input[type="number"] {
+            width: 100%; padding: 9px 12px; font-size: 0.88rem;
+            border: 1.5px solid #cde0e4; border-radius: var(--radius-sm);
+            background-color: #fff; color: var(--text-main); font-weight: 500;
+            transition: var(--transition);
+        }
+        select:hover, input:hover { border-color: #8bc2bd; }
+        select:focus, input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
+        select:disabled { background-color: #f1f5f7; color: #879ca5; cursor: not-allowed; }
+
+        .help-text {
+            margin-top: 6px; font-size: 0.75rem; line-height: 1.45;
+            color: var(--text-secondary); background: var(--bg-subtle);
+            border: 1px dashed #c3dfdc; border-radius: 8px; padding: 6px 9px;
+        }
+        .help-text b { color: var(--primary-dark); }
+        body.help-hidden .help-text { display: none !important; }
+
+        /* Output Section */
+        .management-section {
+            margin-top: 18px; border-radius: var(--radius-lg); background: var(--bg-card);
+            border: 1px solid var(--primary-border); box-shadow: var(--shadow-card); overflow: hidden;
+        }
+        .collapse-header {
+            background: linear-gradient(90deg, #e7f4f4 0%, #f5fbfb 100%);
+            padding: 15px 22px; display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer; user-select: none; border-bottom: 1px solid #d5e8e8; gap: 12px; flex-wrap: wrap;
+        }
+        .collapse-header:hover { background: #dff0f0; }
+        .collapse-header h3 {
+            margin: 0; font-weight: 700; font-size: 1.08rem; color: var(--primary-dark);
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .collapse-icon { font-size: 1.05rem; color: var(--primary); transition: transform 0.25s ease; display: inline-block; }
+        .management-section.collapsed .collapse-icon { transform: rotate(-90deg); }
+        .management-section.collapsed .collapse-content { display: none; }
+
+        .management-panel { padding: 20px 24px 26px; }
+        .management-panel h4 {
+            font-size: 1rem; margin: 20px 0 10px; color: var(--primary-dark);
+            border-bottom: 1.5px solid #d0e7e5; padding-bottom: 6px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .management-panel ul { padding-left: 20px; margin: 8px 0; }
+        .management-panel li { margin: 6px 0; line-height: 1.58; font-size: 0.9rem; }
+
+        .two-column { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 14px; }
+        .note-box, .warning-box, .danger-box, .info-box {
+            padding: 13px 16px; border-radius: var(--radius-md); font-size: 0.88rem; line-height: 1.55;
+        }
+        .note-box { background: var(--bg-subtle); border: 1px solid #d2e7e5; border-left: 4px solid var(--primary); }
+        .warning-box { background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 4px solid #d97706; margin: 12px 0; }
+        .danger-box { background: var(--danger-bg); border: 1px solid var(--danger-border); border-left: 4px solid var(--danger); margin: 14px 0 4px; }
+        .info-box { background: var(--info-bg); border: 1px solid var(--info-border); border-left: 4px solid var(--info); margin: 12px 0; }
+
+        .decision-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+        .decision-card {
+            border: 1px solid var(--border-soft); background: #fff; border-radius: var(--radius-md);
+            padding: 12px 14px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03); transition: var(--transition);
+        }
+        .decision-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+        .decision-card strong { display: block; font-size: 0.83rem; color: var(--text-muted); margin-bottom: 3px; }
+        .decision-card .dc-status { display: block; font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; }
+        .decision-card small { display: block; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
+        .decision-yes { border-left: 5px solid var(--success); background: #fcfffd; }
+        .decision-yes .dc-status { color: var(--success); }
+        .decision-no { border-left: 5px solid #9ca3af; background: #fafafa; }
+        .decision-no .dc-status { color: #4b5563; }
+        .decision-maybe { border-left: 5px solid #d97706; background: #fffdf8; }
+        .decision-maybe .dc-status { color: #b45309; }
+        .decision-urgent { border-left: 5px solid var(--danger); background: #fffafa; }
+        .decision-urgent .dc-status { color: var(--danger); }
+
+        .table-wrap { overflow-x: auto; margin: 10px 0 14px; border-radius: 12px; border: 1px solid #d5e6e8; }
+        .mini-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        .mini-table th, .mini-table td { border-bottom: 1px solid #e6f0f2; padding: 9px 12px; text-align: left; vertical-align: top; }
+        .mini-table th { background: #ecf6f6; color: var(--primary-dark); font-weight: 700; white-space: nowrap; }
+        .mini-table tr:last-child td { border-bottom: none; }
+        .mini-table tbody tr:hover { background: #f8fcfc; }
+        .val-strong { font-weight: 700; color: #0a2f3a; }
+
+        .drug-pool {
+            background: #f5fafa; border: 1px dashed #a8cfcc; padding: 14px 16px;
+            border-radius: var(--radius-md); margin: 14px 0; font-size: 0.85rem; line-height: 1.65; color: var(--text-secondary);
+        }
+        .drug-pool b { color: var(--primary-dark); }
+
+        .legend {
+            margin-top: 20px; font-size: 0.82rem; background: var(--bg-card);
+            border-radius: var(--radius-lg); padding: 16px 20px; border: 1px dashed #b9d4d8;
+            line-height: 1.55; color: var(--text-secondary);
+        }
+        .legend ul { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 20px; padding-left: 18px; }
+        .legend a { color: var(--primary-dark); text-decoration: none; border-bottom: 1px dotted var(--primary); }
+        .legend a:hover { color: var(--primary); }
+        .footnote { font-size: 0.76rem; text-align: right; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
+
+        /* Modal & Toast */
+        .modal-backdrop {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(3px); z-index: 100; align-items: center; justify-content: center; padding: 18px;
+        }
+        .modal-backdrop.show { display: flex; }
+        .modal {
+            max-width: 660px; width: 100%; max-height: 88vh; overflow: auto;
+            background: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+            padding: 22px 24px; animation: modalIn 0.2s ease-out;
+        }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal h2 { font-size: 1.18rem; color: var(--primary-dark); margin-bottom: 6px; }
+        .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 14px 0; }
+        .settings-grid label {
+            display: flex; gap: 8px; align-items: center; background: var(--bg-subtle);
+            border: 1px solid #cce2e0; border-radius: 12px; padding: 10px 12px; font-size: 0.86rem; cursor: pointer;
+        }
+
+        .toast-container {
+            position: fixed; bottom: 22px; right: 22px; z-index: 200;
+            display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+        }
+        .toast {
+            background: rgba(15, 41, 51, 0.94); color: #fff; padding: 10px 16px;
+            border-radius: 12px; font-size: 0.84rem; font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); animation: toastIn 0.22s ease-out;
+        }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .toolbar, .preset-bar, .settings-modal, .no-print, .toast-container, .section-chevron { display: none !important; }
+            .app-header, .section-block, .stage-result, .management-section { box-shadow: none; border-radius: 8px; }
+            .management-section.collapsed .collapse-content, .section-block.collapsed .section-body { display: block !important; }
+        }
+        @media (max-width: 720px) {
+            body { padding: 10px 10px 36px; }
+            .app-header, .stage-result, .management-panel { padding: 16px; }
+            .stage-value { font-size: 2rem; }
+            .grid-panel { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
-<div class="card" id="app">
-  <div class="topbar">
-    <div><h1 id="title"></h1><span class="badge" id="versionBadge"></span></div>
-    <div class="actions no-print">
-      <button class="btn" id="langBtn" type="button"></button>
-      <button class="btn" id="explainBtn" type="button"></button>
-      <button class="btn" id="printBtn" type="button"></button>
-      <button class="btn" id="copyBtn" type="button"></button>
-      <button class="btn primary" id="resetBtn" type="button"></button>
-    </div>
-  </div>
-  <div class="subhead" id="subhead"></div>
-  <div class="print-only" id="printMeta"></div>
+<div class="container">
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-top">
+            <div class="brand-title">
+                <div class="brand-icon">🦋</div>
+                <div>
+                    <h1>
+                        <span id="uiTitle">甲状腺癌 AJCC8 分期与随访用药决策支持</span>
+                        <span class="version-pill" id="uiVersion">v2.2.0 · ATA 2025 / NCCN 2025-2026 / CSCO·CACA 2025</span>
+                    </h1>
+                </div>
+            </div>
+            <div class="toolbar-group no-print">
+                <div class="segmented" role="group" aria-label="Language">
+                    <button type="button" id="langZhBtn" class="active">中文</button>
+                    <button type="button" id="langEnBtn">EN</button>
+                </div>
+            </div>
+        </div>
 
-  <div class="grid-panel no-print">
-    <div class="select-group"><label id="histologyLabel" for="histology"></label><select id="histology"></select></div>
-    <div class="select-group"><label id="ageLabel" for="ageGroup"></label><select id="ageGroup"></select></div>
-    <div class="select-group"><label id="tLabel" for="tStage"></label><select id="tStage"></select></div>
-    <div class="select-group"><label id="nLabel" for="nStage"></label><select id="nStage"></select></div>
-    <div class="select-group"><label id="mLabel" for="mStage"></label><select id="mStage"></select></div>
-    <div class="select-group"><label id="surgeryLabel" for="surgeryPlan"></label><select id="surgeryPlan"></select></div>
-  </div>
+        <div class="subhead" id="uiSubhead">
+            完整覆盖 DTC（乳头状/滤泡状/嗜酸细胞癌）、MTC、ATC 的 AJCC 第8版分期，接入 ATA 2025 DATA 动态疗效反应分层、术式严格联动（主动监测/腺叶切/全切）、MTC 术前嗜铬细胞瘤安全红线及 BRAF/RET/NTRK 分子靶向路径。零依赖单文件，数据全程本地计算。
+        </div>
 
-  <div class="stage-result" id="stageResult">
-    <div><span class="stage-badge" id="stageBadge"></span><div class="stage-value" id="stageDisplay"></div><div class="stage-desc" id="stageDesc"></div><div class="pill-row"><span class="pill" id="tnmSummary"></span><span class="pill" id="riskSummary"></span></div></div>
-    <div class="summary-box"><h3 id="interpretTitle"></h3><ul id="interpretList"></ul><div class="small-note explain" id="stageExplain"></div></div>
-  </div>
+        <div class="toolbar no-print">
+            <div class="toolbar-group">
+                <button type="button" class="btn active-toggle" id="helpToggleBtn">🛈 隐藏字段解释</button>
+                <button type="button" class="btn btn-ghost" id="toggleAllSectionsBtn">↕️ 折叠全部输入</button>
+                <button type="button" class="btn btn-ghost" id="resetDefaultBtn">↻ 重置默认</button>
+            </div>
+            <div class="toolbar-group">
+                <button type="button" class="btn" id="settingsBtn">⚙️ 导出设置</button>
+                <button type="button" class="btn" id="printBtn">🖨️ 打印</button>
+                <button type="button" class="btn" id="exportWordBtn">📄 导出 Word</button>
+                <button type="button" class="btn btn-primary" id="exportExcelBtn">📊 导出 Excel</button>
+            </div>
+        </div>
 
-  <div class="section">
-    <div class="section-header" data-target="clinicalContent"><h2 id="clinicalHeader"></h2><span class="collapse-icon">▼</span></div>
-    <div class="section-content open" id="clinicalContent"><div class="section-body" id="managementPanel"></div></div>
-  </div>
+        <div class="preset-bar no-print">
+            <span id="uiPresetLabel">快速演示场景：</span>
+            <button type="button" class="preset-chip" data-preset="dtc_as">① DTC cT1aN0 主动监测</button>
+            <button type="button" class="preset-chip" data-preset="dtc_int">② DTC ≥55岁 T2N1b 中危全切</button>
+            <button type="button" class="preset-chip" data-preset="mtc_ret">③ MTC T2N1a RET突变</button>
+            <button type="button" class="preset-chip" data-preset="atc_braf">④ ATC T4aN1b BRAF V600E+</button>
+        </div>
+    </header>
 
-  <div class="section">
-    <div class="section-header" data-target="rulesContent"><h2 id="rulesHeader"></h2><span class="collapse-icon">▼</span></div>
-    <div class="section-content" id="rulesContent"><div class="section-body" id="rulesPanel"></div></div>
-  </div>
+    <!-- Live Stage Summary Banner -->
+    <section class="stage-result stage-I" id="stageResult">
+        <span class="stage-badge" id="uiStageBadge">🧭 AJCC8 分期与临床风险摘要</span>
+        <div class="stage-value" id="stageDisplay">Ⅰ 期</div>
+        <div class="stage-desc" id="stageDesc">DTC &lt;55 岁，M0</div>
+        <div class="pill-row">
+            <span class="pill" id="tnmSummary">T1a N0 M0</span>
+            <span class="pill" id="histSummary">DTC</span>
+            <span class="pill good" id="riskSummary">ATA 低危参考</span>
+            <span class="pill" id="responsePill">初始评估 / 未分级</span>
+        </div>
+    </section>
 
-  <div class="refs" id="referencesBox"></div>
-  <div class="footnote" id="footnote"></div>
+    <!-- Section 1: Histology & TNM -->
+    <section class="section-block" data-collapsible="true">
+        <div class="section-title">
+            <div class="section-title-left">
+                <span class="section-num">1</span>
+                <strong id="secTitle1">病理类型与 AJCC8 TNM 分期</strong>
+                <span class="muted" id="secMuted1">自动适配 DTC / MTC / ATC 分期规则，新增 T0 与嗜酸细胞/低分化亚型说明</span>
+            </div>
+            <span class="section-chevron no-print">折叠</span>
+        </div>
+        <div class="section-body">
+            <div class="grid-panel">
+                <div class="select-group">
+                    <label for="histology" data-label="histology">病理类型</label>
+                    <select id="histology">
+                        <option value="DTC" selected>分化型癌（DTC：乳头状/滤泡状/嗜酸细胞癌）</option>
+                        <option value="MTC">甲状腺髓样癌（MTC）</option>
+                        <option value="ATC">甲状腺未分化癌（ATC）</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="ageGroup" data-label="ageGroup">诊断年龄（仅 DTC 分期用）</label>
+                    <select id="ageGroup">
+                        <option value="<55" selected>&lt;55 岁</option>
+                        <option value=">=55">≥55 岁</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="tStage" data-label="tStage">原发肿瘤 T</label>
+                    <select id="tStage">
+                        <option value="T0">T0（未见原发肿瘤证据）</option>
+                        <option value="T1a" selected>T1a（≤1 cm，局限于甲状腺内）</option>
+                        <option value="T1b">T1b（&gt;1–2 cm，局限于甲状腺内）</option>
+                        <option value="T2">T2（&gt;2–4 cm，局限于甲状腺内）</option>
+                        <option value="T3a">T3a（&gt;4 cm，局限于甲状腺内）</option>
+                        <option value="T3b">T3b（任何大小，肉眼侵犯带状肌）</option>
+                        <option value="T4a">T4a（侵犯皮下/喉/气管/食管/喉返神经）</option>
+                        <option value="T4b">T4b（侵犯椎前筋膜/包绕颈动脉或纵隔血管）</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="nStage" data-label="nStage">区域淋巴结 N</label>
+                    <select id="nStage">
+                        <option value="N0" selected>N0（无区域淋巴结转移）</option>
+                        <option value="N1a">N1a（Ⅵ区/Ⅶ区中央区或上纵隔淋巴结）</option>
+                        <option value="N1b">N1b（侧颈部/咽后淋巴结转移）</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="mStage" data-label="mStage">远处转移 M</label>
+                    <select id="mStage">
+                        <option value="M0" selected>M0（无远处转移）</option>
+                        <option value="M1">M1（存在远处转移）</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="aggressiveHist" data-label="aggressiveHist">高侵袭病理/包膜外侵犯 <span class="new-tag">ATA 2025</span></label>
+                    <select id="aggressiveHist">
+                        <option value="no" selected>无 / 常规低危亚型</option>
+                        <option value="yes">有（高细胞/柱状/鞋钉/低分化/广泛血管侵犯/ENE）</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Surgery, Dynamic Response & Molecular Drivers -->
+    <section class="section-block" data-collapsible="true">
+        <div class="section-title">
+            <div class="section-title-left">
+                <span class="section-num">2</span>
+                <strong id="secTitle2">手术路径、动态疗效反应与分子标志物</strong>
+                <span class="muted" id="secMuted2">术式严格联动 Tg/RAI/TSH 规则；动态疗效反应直接驱动 TSH 降级或强化</span>
+            </div>
+            <span class="section-chevron no-print">折叠</span>
+        </div>
+        <div class="section-body">
+            <div class="grid-panel">
+                <div class="select-group">
+                    <label for="surgeryPlan" data-label="surgeryPlan">手术方式 / 临床路径</label>
+                    <select id="surgeryPlan">
+                        <option value="notSelected" selected>未选择 / 待 MDT 确认</option>
+                        <option value="activeSurveillance">主动监测（仅限低危 cT1aN0M0 DTC）</option>
+                        <option value="lobectomy">腺叶切除 ± 峡部（仅限局限低危 DTC）</option>
+                        <option value="totalThyroidectomy">全 / 近全甲状腺切除</option>
+                        <option value="centralDissection">全切 + 中央区淋巴结清扫</option>
+                        <option value="lateralDissection">全切 + 中央区及侧颈淋巴结清扫</option>
+                        <option value="invasiveResection">侵犯结构联合切除 / 气道评估（T4a/T4b）</option>
+                        <option value="unresectablePalliative">不可切除 / 新辅助转化 / 系统治疗路径</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="dynamicResponse" data-label="dynamicResponse">动态疗效反应（DTC） <span class="new-tag">ATA 2025</span></label>
+                    <select id="dynamicResponse">
+                        <option value="initial" selected>初始评估 / 术后待定</option>
+                        <option value="excellent">满意反应（Excellent：无生化及结构证据）</option>
+                        <option value="indeterminate">不确定反应（Indeterminate：非特异异常）</option>
+                        <option value="biochemical">生化不完全反应（Tg/TgAb 升高，影像阴性）</option>
+                        <option value="structural">结构不完全反应（明确持续/复发病灶）</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="rairStatus" data-label="rairStatus">碘难治状态（RAIR-DTC） <span class="new-tag">ATA 2025</span></label>
+                    <select id="rairStatus">
+                        <option value="na" selected>不适用 / 非碘难治</option>
+                        <option value="yes">是（明确或高度怀疑碘难治性进展）</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="molecularDriver" data-label="molecularDriver">核心分子驱动变异 <span class="new-tag">精准靶向</span></label>
+                    <select id="molecularDriver">
+                        <option value="unknown" selected>未知 / 未检测</option>
+                        <option value="braf">BRAF V600E 突变</option>
+                        <option value="ret_mut">RET 突变（MTC 胚系/体系）</option>
+                        <option value="ret_fus">RET 融合（DTC / ATC）</option>
+                        <option value="ntrk">NTRK 融合</option>
+                        <option value="alk_other">ALK 融合 / TMB-H / MSI-H</option>
+                        <option value="wildtype">常见靶点阴性 / 野生型</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="cardioBoneRisk" data-label="cardioBoneRisk">心房颤动 / 骨质疏松高风险 <span class="new-tag">安全边界</span></label>
+                    <select id="cardioBoneRisk">
+                        <option value="no" selected>无 / 常规耐受</option>
+                        <option value="yes">有（≥65岁、房颤、绝经后骨松/冠心病）</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="calcitoninLevel" data-label="calcitoninLevel">术后降钙素 Ctn（仅 MTC）</label>
+                    <select id="calcitoninLevel">
+                        <option value="na" selected>不适用 / 术前待测</option>
+                        <option value="undetectable">测不出 / 正常范围</option>
+                        <option value="low_pos">可测且 &lt;150 pg/mL</option>
+                        <option value="high_pos">≥150 pg/mL（需全身影像评估）</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decision Support Output (Expanded by Default) -->
+    <section class="management-section" id="managementSection">
+        <div class="collapse-header" id="collapseHeader">
+            <h3>
+                <span id="uiOutputTitle">📋 专业决策支持与随访用药输出</span>
+                <span class="version-pill" id="uiOutputPill">AJCC8 + ATA 2025 + NCCN 2025-2026 + CSCO/CACA 2025</span>
+            </h3>
+            <div class="header-actions">
+                <button type="button" class="btn no-print" id="copyPlanBtn">📄 复制输出</button>
+                <span class="collapse-icon" id="collapseIcon">▼</span>
+            </div>
+        </div>
+        <div class="collapse-content" id="collapseContent">
+            <div class="management-panel" id="managementPanel">正在生成...</div>
+        </div>
+    </section>
+
+    <!-- Footer Rules & References -->
+    <footer class="legend">
+        <strong id="uiLegendTitle">📌 核心分期规则与权威参考文献</strong>
+        <ul id="uiLegendList"></ul>
+    </footer>
+    <div class="footnote" id="uiFootnote"></div>
 </div>
 
+<!-- Export Settings Modal -->
+<div class="modal-backdrop settings-modal" id="settingsModal" role="dialog" aria-modal="true">
+    <div class="modal">
+        <h2 id="uiModalTitle">⚙️ 打印与导出设置</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);" id="uiModalDesc">选择要包含在打印、Word 或 Excel 导出中的模块。</p>
+        <div class="settings-grid">
+            <label><input type="checkbox" class="export-opt" value="summary" checked> <span>分期与风险摘要 / Stage summary</span></label>
+            <label><input type="checkbox" class="export-opt" value="inputs" checked> <span>当前输入参数 / Input parameters</span></label>
+            <label><input type="checkbox" class="export-opt" value="direct" checked> <span>直接临床决策卡片 / Direct decisions</span></label>
+            <label><input type="checkbox" class="export-opt" value="tables" checked> <span>随访/TSH/RAI/用药表格 / Clinical tables</span></label>
+            <label><input type="checkbox" class="export-opt" value="warnings" checked> <span>安全红线与冲突警告 / Safety alerts</span></label>
+            <label><input type="checkbox" class="export-opt" value="rules" checked> <span>规则说明与参考文献 / Rules & refs</span></label>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+            <button type="button" class="btn btn-ghost" id="selectAllExport">全选</button>
+            <button type="button" class="btn btn-primary" id="closeSettings">完成</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container no-print" id="toastContainer"></div>
+
 <script>
-(function(){
-  let lang='zh';
-  let explainVisible=false;
-  const $=id=>document.getElementById(id);
-  const optionData={
-    histology:[{v:'DTC',zh:'分化型癌（DTC）· 乳头状/滤泡状',en:'Differentiated thyroid cancer (DTC) · Papillary/Follicular'},{v:'MTC',zh:'甲状腺髓样癌（MTC）',en:'Medullary thyroid cancer (MTC)'},{v:'ATC',zh:'未分化癌（ATC）',en:'Anaplastic thyroid cancer (ATC)'}],
-    ageGroup:[{v:'<55',zh:'＜55 岁',en:'<55 years'},{v:'≥55',zh:'≥55 岁',en:'≥55 years'}],
-    tStage:[{v:'T1a',zh:'T1a（≤1 cm，局限于甲状腺内）',en:'T1a (≤1 cm, intrathyroidal)'},{v:'T1b',zh:'T1b（＞1–2 cm，局限于甲状腺内）',en:'T1b (>1–2 cm, intrathyroidal)'},{v:'T2',zh:'T2（＞2–4 cm，局限于甲状腺内）',en:'T2 (>2–4 cm, intrathyroidal)'},{v:'T3a',zh:'T3a（＞4 cm，局限于甲状腺内）',en:'T3a (>4 cm, intrathyroidal)'},{v:'T3b',zh:'T3b（任何大小，侵犯带状肌）',en:'T3b (gross strap muscle invasion)'},{v:'T4a',zh:'T4a（侵犯皮下/喉/气管/食管/喉返神经）',en:'T4a (invades subcutaneous tissue/larynx/trachea/esophagus/RLN)'},{v:'T4b',zh:'T4b（侵犯椎前筋膜/包绕颈动脉/纵隔血管）',en:'T4b (prevertebral fascia/carotid encasement/mediastinal vessels)'}],
-    nStage:[{v:'N0',zh:'N0（无区域淋巴结转移）',en:'N0 (no regional nodal metastasis)'},{v:'N1a',zh:'N1a（Ⅵ区/Ⅶ区淋巴结转移）',en:'N1a (level VI/VII nodes)'},{v:'N1b',zh:'N1b（侧颈部/咽后淋巴结转移）',en:'N1b (lateral neck/retropharyngeal nodes)'}],
-    mStage:[{v:'M0',zh:'M0（无远处转移）',en:'M0 (no distant metastasis)'},{v:'M1',zh:'M1（有远处转移）',en:'M1 (distant metastasis)'}],
-    surgeryPlan:[{v:'notSelected',zh:'未选择/待 MDT 确认',en:'Not selected / pending MDT confirmation'},{v:'activeSurveillance',zh:'主动监测：cT1a ≤1 cm、cN0、M0、低危',en:'Active surveillance: cT1a ≤1 cm, cN0, M0, low-risk'},{v:'lobectomy',zh:'腺叶切除±峡部：≤4 cm、局限、cN0 低危 DTC',en:'Lobectomy ± isthmusectomy: ≤4 cm, confined, cN0 low-risk DTC'},{v:'totalThyroidectomy',zh:'全/近全甲状腺切除：>4 cm、T3/T4、N1、M1 或高危',en:'Total/near-total thyroidectomy: >4 cm, T3/T4, N1, M1, or high-risk'},{v:'centralDissection',zh:'中央区清扫：临床 N1a 或治疗性清扫',en:'Central neck dissection: clinical N1a or therapeutic dissection'},{v:'lateralDissection',zh:'侧颈清扫：临床 N1b',en:'Lateral neck dissection: clinical N1b'},{v:'invasiveResection',zh:'侵犯结构切除/气道评估：T4a/T4b',en:'Resection of invaded structures / airway assessment: T4a/T4b'},{v:'unresectablePalliative',zh:'不可切除/姑息/系统治疗路径',en:'Unresectable / palliative / systemic-therapy pathway'}]
-  };
-  const labels={
-    zh:{title:'甲状腺癌 AJCC8 分期与随访用药参考工具',version:'AJCC第8版 · 随访/用药数值版 · 中英双语',subhead:'正文表格只显示目标值、检查项目和时间点；解释说明默认隐藏，可单独显示。治疗方案需由临床团队确认。',langBtn:'🌐 English',explainShow:'👁️ 显示解释',explainHide:'🙈 隐藏解释',printBtn:'🖨️ 打印报告',copyBtn:'📄 复制摘要',resetBtn:'↻ 重置',histologyLabel:'🧬 病理类型',ageLabel:'🎂 诊断年龄（仅DTC）',tLabel:'📏 原发肿瘤（T）',nLabel:'🔬 区域淋巴结（N）',mLabel:'🌍 远处转移（M）',surgeryLabel:'🔪 手术方式/路径',stageBadge:'🎯 当前分期',interpretTitle:'当前结果',clinicalHeader:'📋 随访、用药、手术路径',rulesHeader:'📌 AJCC8 分期规则与限制',tnm:'TNM',risk:'参考层级',surgery:'手术路径',chosenSurgery:'已选路径',printMeta:'打印时间',riskLevels:{low:'低危参考',intermediate:'中危参考',high:'高危参考',advanced:'晚期/转移性参考'},footnote:'仅供专业参考；不替代医生判断、MDT、当地药品说明书或最新指南。',sourceTitle:'参考依据与适用范围',sourceNote:'DTC 随访/TSH 内容优先参考 2025 ATA DTC 更新；MTC 参考 ATA MTC 指南工具；ATC 参考 ATA ATC 指南工具和 NCCN 2025 甲状腺癌更新摘要。'},
-    en:{title:'Thyroid Cancer AJCC8 Staging, Follow-up and Medication Reference Tool',version:'AJCC 8th · Numeric follow-up/medication version · Bilingual',subhead:'Main tables show targets, tests, and time intervals only; explanatory notes are hidden by default and can be toggled separately. Clinical confirmation is required.',langBtn:'🌐 中文',explainShow:'👁️ Show explanations',explainHide:'🙈 Hide explanations',printBtn:'🖨️ Print report',copyBtn:'📄 Copy summary',resetBtn:'↻ Reset',histologyLabel:'🧬 Histology',ageLabel:'🎂 Age at diagnosis (DTC only)',tLabel:'📏 Primary tumor (T)',nLabel:'🔬 Regional nodes (N)',mLabel:'🌍 Distant metastasis (M)',surgeryLabel:'🔪 Surgery / pathway',stageBadge:'🎯 Current stage',interpretTitle:'Current result',clinicalHeader:'📋 Follow-up, medication, and surgery pathway',rulesHeader:'📌 AJCC8 staging rules and limits',tnm:'TNM',risk:'Reference tier',surgery:'Surgery pathway',chosenSurgery:'Selected pathway',printMeta:'Printed at',riskLevels:{low:'Low-risk reference',intermediate:'Intermediate-risk reference',high:'High-risk reference',advanced:'Advanced/metastatic reference'},footnote:'Professional reference only; does not replace clinician judgment, MDT review, local drug labels, or current guidelines.',sourceTitle:'Sources and scope',sourceNote:'DTC follow-up/TSH content prioritizes the 2025 ATA DTC update; MTC references ATA MTC guideline tools; ATC references ATA ATC guideline tools and NCCN 2025 thyroid carcinoma update summary.'}
-  };
-  const refs={
-    zh:[['美国癌症协会：AJCC8 甲状腺癌分期','https://www.cancer.org/cancer/types/thyroid-cancer/detection-diagnosis-staging/staging.html'],['2025 ATA 成人分化型甲状腺癌指南','https://journals.sagepub.com/doi/pdf/10.1177/10507256251363120'],['ATA 2025 DTC 快速参考工具','https://eguideline.guidelinecentral.com/ata-guidelines-tools/adults-with-differentiated-thyroid-cancer-2025-update'],['ATA MTC 指南工具','https://eguideline.guidelinecentral.com/i/540772-medullary-thyroid-carcinoma'],['ATA ATC 指南工具','https://www.guidelinecentral.com/guideline/7119/'],['NCCN 2025 甲状腺癌更新摘要','https://jnccn.org/view/journals/jnccn/23/7/article-e250033.xml']],
-    en:[['American Cancer Society: AJCC8 thyroid cancer staging','https://www.cancer.org/cancer/types/thyroid-cancer/detection-diagnosis-staging/staging.html'],['2025 ATA adult DTC guideline','https://journals.sagepub.com/doi/pdf/10.1177/10507256251363120'],['ATA 2025 DTC quick-reference tool','https://eguideline.guidelinecentral.com/ata-guidelines-tools/adults-with-differentiated-thyroid-cancer-2025-update'],['ATA MTC guideline tool','https://eguideline.guidelinecentral.com/i/540772-medullary-thyroid-carcinoma'],['ATA ATC guideline tool','https://www.guidelinecentral.com/guideline/7119/'],['NCCN 2025 thyroid carcinoma update summary','https://jnccn.org/view/journals/jnccn/23/7/article-e250033.xml']]
-  };
-  function parseT(t){if(t==='T1a')return{main:'T1',sub:'a',cm:'≤1 cm'}; if(t==='T1b')return{main:'T1',sub:'b',cm:'>1–2 cm'}; if(t==='T2')return{main:'T2',sub:'',cm:'>2–4 cm'}; if(t==='T3a')return{main:'T3',sub:'a',cm:'>4 cm'}; if(t==='T3b')return{main:'T3',sub:'b',cm:'strap muscle invasion'}; if(t==='T4a')return{main:'T4',sub:'a',cm:'T4a'}; return{main:'T4',sub:'b',cm:'T4b'};}
-  function computeStage(){const hist=$('histology').value,age=$('ageGroup').value,tVal=$('tStage').value,nVal=$('nStage').value,mVal=$('mStage').value,t=parseT(tVal),isM1=mVal==='M1';let stage='',desc='';
-    if(hist==='DTC'){if(age==='<55'){stage=isM1?'Ⅱ 期':'Ⅰ 期';desc=isM1?'M1':'M0';}else{const anyN1=nVal==='N1a'||nVal==='N1b'; if(isM1){stage='ⅣB 期';desc='M1';}else if(t.main==='T4'&&t.sub==='b'){stage='ⅣA 期';desc='T4b any N M0';}else if(t.main==='T4'&&t.sub==='a'){stage='Ⅲ 期';desc='T4a any N M0';}else if(t.main==='T3'){stage='Ⅱ 期';desc=`${tVal} any N M0`;}else if((t.main==='T1'||t.main==='T2')&&anyN1){stage='Ⅱ 期';desc=`${tVal} N1 M0`;}else{stage='Ⅰ 期';desc=`${tVal} N0 M0`;}}}
-    else if(hist==='MTC'){if(isM1){stage='ⅣC 期';desc='M1';}else if(t.main==='T4'&&t.sub==='b'){stage='ⅣB 期';desc='T4b any N M0';}else if(t.main==='T4'&&t.sub==='a'){stage='ⅣA 期';desc='T4a any N M0';}else if(nVal==='N1b'){stage='ⅣA 期';desc='N1b M0';}else if(nVal==='N1a'){stage='Ⅲ 期';desc='N1a M0';}else if(t.main==='T2'||t.main==='T3'){stage='Ⅱ 期';desc=`${tVal} N0 M0`;}else{stage='Ⅰ 期';desc='T1 N0 M0';}}
-    else{if(isM1){stage='ⅣC 期';desc='M1';}else if((t.main==='T3'&&t.sub==='b')||t.main==='T4'||nVal!=='N0'){stage='ⅣB 期';desc='T3b/T4 or N1 M0';}else{stage='ⅣA 期';desc='T1–T3a N0 M0';}}
-    return{stage,desc,tnm:`${tVal} ${nVal} ${mVal}`};}
-  function computeRisk(s){const hist=$('histology').value,t=parseT($('tStage').value),n=$('nStage').value,m=$('mStage').value;if(hist==='ATC')return'advanced'; if(m==='M1'||s.stage.includes('Ⅳ'))return'advanced'; if(hist==='MTC'){if(s.stage.includes('Ⅲ'))return'high'; if(s.stage.includes('Ⅱ'))return'intermediate'; return'low';} if(s.stage.includes('Ⅲ')||t.main==='T4')return'high'; if(n!=='N0'||t.main==='T3'||s.stage.includes('Ⅱ'))return'intermediate'; return'low';}
-  function getText(id){const sel=$(id);return sel.options[sel.selectedIndex].textContent;}
-  function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-  function table(title,headers,rows,note,wide=false){
-    const esc=escapeHtml;
-    const head=headers.map(h=>`<th>${esc(h)}</th>`).join('');
-    const body=rows.map(r=>`<tr>${r.map((c,i)=>{const v=esc(c);return `<td>${i===1?'<span class="main-value">':''}${v}${i===1?'</span>':''}</td>`;}).join('')}</tr>`).join('');
-    return `<div class="mini-card ${wide?'full':''}"><h3>${esc(title)}</h3><table class="data-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>${note?`<div class="small-note explain">${esc(note)}</div>`:''}</div>`;
-  }
-  function card(title,items,note='',extra=''){
-    const esc=escapeHtml;
-    return `<div class="mini-card ${extra}"><h3>${esc(title)}</h3><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${note?`<div class="small-note explain">${esc(note)}</div>`:''}</div>`;
-  }
-  function surgeryRows(){const hist=$('histology').value,t=$('tStage').value,n=$('nStage').value,m=$('mStage').value; if(lang==='zh')return [
-    ['主动监测','cT1a ≤1 cm + cN0 + M0','颈部超声：6个月×前2年；之后12–24个月'],
-    ['腺叶切除±峡部','DTC：≤4 cm + 局限 + cN0','术后病理/Tg/TgAb：6–12周首次'],
-    ['全/近全甲状腺切除','>4 cm 或 T3/T4 或 N1 或 M1','术后TSH/FT4：6–8周；Tg/TgAb：6–12周'],
-    ['中央区清扫','临床N1a；治疗性清扫','术后钙/甲旁腺激素：24–48小时内；按结果复测'],
-    ['侧颈清扫','临床N1b','术后影像/声带/钙代谢：按术后0–12周路径'],
-    ['侵犯结构/不可切除路径','T4a/T4b 或 ATC 或快速进展','气道评估：当天；MDT：≤1周；基因检测：尽快']
-  ]; return [
-    ['Active surveillance','cT1a ≤1 cm + cN0 + M0','Neck US: every 6 months for 2 years; then every 12–24 months'],
-    ['Lobectomy ± isthmusectomy','DTC: ≤4 cm + confined + cN0','Pathology/Tg/TgAb: first check at 6–12 weeks'],
-    ['Total/near-total thyroidectomy','>4 cm or T3/T4 or N1 or M1','TSH/FT4: 6–8 weeks; Tg/TgAb: 6–12 weeks'],
-    ['Central neck dissection','Clinical N1a; therapeutic dissection','Calcium/PTH: within 24–48 hours; repeat per result'],
-    ['Lateral neck dissection','Clinical N1b','Imaging/vocal cord/calcium pathway: postoperative 0–12 weeks'],
-    ['Invasive/unresectable pathway','T4a/T4b or ATC or rapid progression','Airway: same day; MDT: ≤1 week; molecular testing: ASAP']
-  ];}
-  function dtcMedicationRows(risk){const surgery=$('surgeryPlan').value; const advanced=risk==='advanced'; if(lang==='zh'){
-    if(advanced)return [['LT4/TSH','<0.1 mU/L；不能耐受时 0.1–0.5 mU/L','TSH/FT4：调剂后6–8周；稳定后3–6个月'],['影像疗效','CT/MRI/PET-CT：8–12周','系统治疗期每8–12周'],['Tg/TgAb','每3–6个月','进展期或治疗调整期']];
-    if(risk==='high')return [['LT4/TSH','<0.1 mU/L','TSH/FT4：调剂后6–8周；前2年每3–6个月'],['Tg/TgAb','每3–6个月','前2年；稳定后6–12个月'],['颈部超声','6–12个月首次；之后6–12个月','高危或可疑结果']];
-    if(risk==='intermediate')return [['LT4/TSH','0.1–0.5 mU/L','TSH/FT4：调剂后6–8周；稳定后6–12个月'],['Tg/TgAb','每6–12个月','前2年；可疑时缩短至3–6个月'],['颈部超声','术后6–12个月首次；之后12–24个月','按Tg/TgAb和影像结果']];
-    return [['LT4/TSH','0.5–2.0 mU/L','TSH/FT4：调剂后6–8周；稳定后6–12个月'],['Tg/TgAb','每6–12个月；疗效满意后12–24个月','全切±RAI路径'],['颈部超声','术后6–12个月首次；之后12–24个月','低危/阴性结果路径']];}
-    if(advanced)return [['LT4/TSH','<0.1 mU/L; 0.1–0.5 mU/L if not tolerated','TSH/FT4: 6–8 weeks after dose change; then every 3–6 months'],['Response imaging','CT/MRI/PET-CT: 8–12 weeks','Every 8–12 weeks during systemic therapy'],['Tg/TgAb','Every 3–6 months','Progressive disease or treatment-adjustment period']];
-    if(risk==='high')return [['LT4/TSH','<0.1 mU/L','TSH/FT4: 6–8 weeks after dose change; every 3–6 months for 2 years'],['Tg/TgAb','Every 3–6 months','First 2 years; then every 6–12 months if stable'],['Neck ultrasound','First at 6–12 months; then every 6–12 months','High-risk or suspicious-result pathway']];
-    if(risk==='intermediate')return [['LT4/TSH','0.1–0.5 mU/L','TSH/FT4: 6–8 weeks after dose change; then every 6–12 months'],['Tg/TgAb','Every 6–12 months','First 2 years; shorten to 3–6 months if suspicious'],['Neck ultrasound','First at 6–12 months; then every 12–24 months','According to Tg/TgAb and imaging']];
-    return [['LT4/TSH','0.5–2.0 mU/L','TSH/FT4: 6–8 weeks after dose change; then every 6–12 months'],['Tg/TgAb','Every 6–12 months; then every 12–24 months after excellent response','Total thyroidectomy ± RAI pathway'],['Neck ultrasound','First at 6–12 months; then every 12–24 months','Low-risk/negative-result pathway']];}
-  function mtcRows(){if(lang==='zh')return [['LT4/TSH','0.5–4.0 mU/L 或本实验室正常范围','TSH/FT4：调剂后6–8周；稳定后6–12个月'],['降钙素/CEA','术后2–3个月首次','建立术后基线'],['Ctn阴性/正常','Ctn+CEA：6个月×1年；之后每年','无证据复发路径'],['Ctn可测且<150 pg/mL','Ctn+CEA：每3–6个月','计算倍增时间；颈部超声每6–12个月'],['Ctn ≥150 pg/mL','颈/胸/肝/骨影像','发现后启动；之后每6–12个月或按进展']]; return [['LT4/TSH','0.5–4.0 mU/L or local reference range','TSH/FT4: 6–8 weeks after dose change; then every 6–12 months'],['Calcitonin/CEA','First at 2–3 months post-op','Postoperative baseline'],['Ctn undetectable/normal','Ctn+CEA: every 6 months for 1 year; then annually','No-evidence-of-disease pathway'],['Detectable Ctn <150 pg/mL','Ctn+CEA: every 3–6 months','Calculate doubling time; neck US every 6–12 months'],['Ctn ≥150 pg/mL','Neck/chest/liver/bone imaging','Start once detected; then every 6–12 months or per progression']];}
-  function atcRows(){if(lang==='zh')return [['气道/声带/吞咽','当天','初诊或症状变化当天'],['BRAF V600E/分子检测','尽快；目标≤7天','诊断同时送检'],['CT/MRI/PET-CT','基线；治疗中6–8周','局部/远处病灶评估'],['BRAF V600E阳性治疗评估','达拉非尼+曲美替尼路径','用药前；之后每2–4周毒性评估'],['LT4/TSH','0.5–4.0 mU/L 或本实验室正常范围','调剂后6–8周；稳定后6–12个月']]; return [['Airway/vocal cord/swallowing','Same day','At presentation or symptom change'],['BRAF V600E/molecular testing','ASAP; target ≤7 days','Send at diagnosis'],['CT/MRI/PET-CT','Baseline; every 6–8 weeks on treatment','Local/distant disease assessment'],['BRAF V600E-positive therapy review','Dabrafenib + trametinib pathway','Before treatment; toxicity review every 2–4 weeks'],['LT4/TSH','0.5–4.0 mU/L or local reference range','6–8 weeks after dose change; then every 6–12 months']];}
-  function raiRows(risk){if(lang==='zh'){
-    if(risk==='low')return [['RAI','不常规','术后6–12周完成初评后决定'],['Tg阈值','Tg<0.2 ng/mL（全切+RAI+TgAb阴性路径）','术后6–12个月评估'],['TgAb','同步检测','每次Tg检测同时']];
-    if(risk==='intermediate')return [['RAI','选择性考虑','术后6–12周完成病理/Tg/影像后'],['诊断性全身显像','9–12个月','高危特征或Tg/TgAb异常'],['TgAb','同步检测','每次Tg检测同时']];
-    return [['RAI','通常考虑/推荐路径','术后6–12周完成病理/Tg/影像后'],['诊断性全身显像','6–12个月','RAI后或Tg/TgAb异常'],['FDG PET/CT','Tg升高且RAI阴性时','按3–6个月进展节奏']];}
-    if(risk==='low')return [['RAI','Not routine','Decide after 6–12 week postoperative assessment'],['Tg threshold','Tg <0.2 ng/mL (TT + RAI + TgAb-negative pathway)','Assess at 6–12 months'],['TgAb','Measure together','With each Tg test']];
-    if(risk==='intermediate')return [['RAI','Selective consideration','After pathology/Tg/imaging at 6–12 weeks'],['Diagnostic whole-body scan','9–12 months','High-risk features or abnormal Tg/TgAb'],['TgAb','Measure together','With each Tg test']];
-    return [['RAI','Usually considered/recommended pathway','After pathology/Tg/imaging at 6–12 weeks'],['Diagnostic whole-body scan','6–12 months','After RAI or abnormal Tg/TgAb'],['FDG PET/CT','Rising Tg with negative RAI imaging','Per 3–6 month progression tempo']];}
-  function managementHTML(stageObj,risk){const hist=$('histology').value; const l=lang==='zh'; let html='<div class="panel-grid">';
-    html+=table(l?'🔪 手术方式选择':'🔪 Surgery pathway',[l?'路径':'Pathway',l?'适用数值':'Numeric criteria',l?'时间点':'Timing'],surgeryRows(),l?'手术方式不改变AJCC分期；它改变Tg/TgAb解释、RAI路径和随访间隔。':'Surgery does not change AJCC stage; it changes Tg/TgAb interpretation, RAI pathway, and follow-up intervals.',true);
-    if(hist==='DTC'){
-      html+=table(l?'💊 DTC：LT4/TSH 与随访时间':'💊 DTC: LT4/TSH and follow-up timing',[l?'项目':'Item',l?'目标值/时间':'Target/time',l?'复查间隔':'Interval'],dtcMedicationRows(risk),l?'2025 ATA DTC 更新强调：低/中危且无生化或结构复发证据时，长期低于参考范围的TSH抑制不作为常规；TSH目标需随治疗反应和心骨风险调整。':'The 2025 ATA DTC update emphasizes that long-term below-reference TSH suppression is not routine for low/intermediate-risk patients without biochemical or structural recurrence; targets are adjusted by response and cardiac/bone risk.');
-      html+=table(l?'🧪 DTC：RAI / Tg / TgAb':'🧪 DTC: RAI / Tg / TgAb',[l?'项目':'Item',l?'数值/路径':'Value/pathway',l?'时间点':'Timing'],raiRows(risk),l?'Tg数值必须与术式、RAI状态、TgAb阴性/阳性和TSH状态一起解释。':'Tg values must be interpreted with surgery type, RAI status, TgAb status, and TSH status.');
-    } else if(hist==='MTC') {
-      html+=table(l?'💊 MTC：LT4、降钙素、CEA':'💊 MTC: LT4, calcitonin, CEA',[l?'项目':'Item',l?'目标值/阈值':'Target/threshold',l?'复查时间':'Timing'],mtcRows(),l?'MTC不使用TSH抑制作为抗肿瘤治疗；降钙素和CEA倍增时间用于复发/进展节奏判断。':'MTC does not use TSH suppression as antitumor therapy; calcitonin and CEA doubling times help define recurrence/progression tempo.',true);
-    } else {
-      html+=table(l?'⚡ ATC：紧急评估、用药、复查':'⚡ ATC: urgent assessment, treatment, review',[l?'项目':'Item',l?'目标值/时间':'Target/time',l?'复查间隔':'Interval'],atcRows(),l?'ATC以气道安全、快速分子检测、可切除性和全身治疗窗口为核心；具体药物需按适应证和当地批准情况执行。':'ATC management centers on airway safety, rapid molecular testing, resectability, and systemic-therapy window; drugs must match indication and local approval.',true);
+/* ==========================================================================
+   ThyroidToolCore: AJCC 8th Staging & ATA 2025 Risk Engine
+   ========================================================================== */
+const ThyroidToolCore = (() => {
+    function parseT(t) {
+        if (t === 'T0') return { main: 'T0', sub: '' };
+        if (t === 'T1a') return { main: 'T1', sub: 'a' };
+        if (t === 'T1b') return { main: 'T1', sub: 'b' };
+        if (t === 'T2') return { main: 'T2', sub: '' };
+        if (t === 'T3a') return { main: 'T3', sub: 'a' };
+        if (t === 'T3b') return { main: 'T3', sub: 'b' };
+        if (t === 'T4a') return { main: 'T4', sub: 'a' };
+        return { main: 'T4', sub: 'b' };
     }
-    const safety = l?['TSH <0.1 mU/L：房颤/骨质疏松高风险者需单独评估。','有声音嘶哑、呼吸困难、吞咽困难、快速增大的颈部肿块：当天评估。','靶向药/免疫治疗：血压、肝肾功能、皮疹、腹泻、QT间期按药品说明书监测。']:['TSH <0.1 mU/L: separate assessment for atrial fibrillation/osteoporosis risk.','Hoarseness, dyspnea, dysphagia, or rapidly enlarging neck mass: same-day assessment.','Targeted/immunotherapy: monitor BP, liver/renal function, rash, diarrhea, and QT interval per drug label.'];
-    html+=card(l?'⚠️ 安全边界':'⚠️ Safety boundaries',safety,l?'这些属于风险提示，不是自动医嘱。':'These are risk prompts, not automatic medical orders.','danger-box');
-    html+='</div>'; return html;}
-  function rulesHTML(){if(lang==='zh')return `<div class="panel-grid">${card('DTC 分期',['＜55岁：M0=Ⅰ期；M1=Ⅱ期。','≥55岁：T1–2 N0 M0=Ⅰ期；T1–2 N1或T3任何N M0=Ⅱ期；T4a=Ⅲ期；T4b=ⅣA期；M1=ⅣB期。'],'AJCC8是解剖分期，不等同ATA复发风险。')}${card('MTC 分期',['T1 N0 M0=Ⅰ期。','T2–3 N0 M0=Ⅱ期。','T1–3 N1a M0=Ⅲ期。','T4a或N1b=ⅣA期；T4b=ⅣB期；M1=ⅣC期。'],'MTC不使用DTC年龄分层。')}${card('ATC 分期',['所有ATC均为Ⅳ期。','T1–3a N0 M0=ⅣA。','T3b/T4或N1 M0=ⅣB；M1=ⅣC。'],'ATC需要紧急MDT和分子检测。')}${card('未覆盖字段',['TX、T0、NX、N0a/N0b。','结外侵犯、淋巴结数量/大小、分子分型。','临床分期与病理分期差异。'],'输入不完整时应人工核实。','warn-box')}</div>`;
-    return `<div class="panel-grid">${card('DTC staging',['Age <55: M0=stage I; M1=stage II.','Age ≥55: T1–2 N0 M0=stage I; T1–2 N1 or T3 any N M0=stage II; T4a=stage III; T4b=stage IVA; M1=stage IVB.'],'AJCC8 is anatomic staging, not ATA recurrence-risk stratification.')}${card('MTC staging',['T1 N0 M0=stage I.','T2–3 N0 M0=stage II.','T1–3 N1a M0=stage III.','T4a or N1b=stage IVA; T4b=stage IVB; M1=stage IVC.'],'DTC age stratification does not apply to MTC.')}${card('ATC staging',['All ATC is stage IV.','T1–3a N0 M0=IVA.','T3b/T4 or N1 M0=IVB; M1=IVC.'],'ATC requires urgent MDT and molecular testing.')}${card('Not covered',['TX, T0, NX, N0a/N0b.','Extranodal extension, number/size of nodes, molecular subtype.','Clinical vs pathologic staging differences.'],'Incomplete inputs require manual verification.','warn-box')}</div>`;}
-  function interpretation(stageObj,risk){const l=labels[lang]; if(lang==='zh')return [`AJCC8：${stageObj.stage}。`,`TNM：${stageObj.tnm}。`,`${l.risk}：${l.riskLevels[risk]}。`,`${l.chosenSurgery}：${getText('surgeryPlan')}。`]; return [`AJCC8: ${stageObj.stage}.`,`TNM: ${stageObj.tnm}.`,`${l.risk}: ${l.riskLevels[risk]}.`,`${l.chosenSurgery}: ${getText('surgeryPlan')}.`];}
-  function populateOptions(){Object.keys(optionData).forEach(id=>{const sel=$(id),cur=sel.value; sel.innerHTML=optionData[id].map(o=>`<option value="${o.v}">${o[lang]}</option>`).join(''); if(cur) sel.value=cur;});}
-  function updateStatic(){const l=labels[lang]; document.documentElement.lang=lang==='zh'?'zh-CN':'en'; $('title').textContent=l.title; $('versionBadge').textContent=l.version; $('subhead').textContent=l.subhead; $('langBtn').textContent=l.langBtn; $('explainBtn').textContent=explainVisible?l.explainHide:l.explainShow; $('explainBtn').classList.toggle('secondary-on',explainVisible); ['printBtn','copyBtn','resetBtn','histologyLabel','ageLabel','tLabel','nLabel','mLabel','surgeryLabel','stageBadge','interpretTitle','clinicalHeader','rulesHeader','footnote'].forEach(id=>{$(id).textContent=l[id];}); $('referencesBox').innerHTML=`<strong>${l.sourceTitle}</strong><div style="margin-top:6px;">${l.sourceNote}</div><ul>${refs[lang].map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join('')}</ul>`; document.body.classList.toggle('show-explain',explainVisible);}
-  function updateAll(){ $('ageGroup').disabled=$('histology').value!=='DTC'; const stageObj=computeStage(),risk=computeRisk(stageObj),l=labels[lang]; $('stageDisplay').textContent=stageObj.stage; $('stageDesc').textContent=stageObj.desc; $('tnmSummary').textContent=`${l.tnm}: ${stageObj.tnm}`; $('riskSummary').textContent=`${l.risk}: ${l.riskLevels[risk]}`; $('interpretList').innerHTML=interpretation(stageObj,risk).map(x=>`<li>${x}</li>`).join(''); $('stageExplain').textContent=lang==='zh'?'参考层级由本工具按分期与M状态映射，仅用于显示随访/用药模板，不等同正式复发风险分层。':'The reference tier is mapped by this tool from stage and M status only; it selects a follow-up/medication template and is not formal recurrence-risk stratification.'; $('managementPanel').innerHTML=managementHTML(stageObj,risk); $('rulesPanel').innerHTML=rulesHTML(); $('printMeta').innerHTML=`<p><strong>${l.printMeta}:</strong> ${new Date().toLocaleString(lang==='zh'?'zh-CN':'en-US')}</p><p><strong>${l.tnm}:</strong> ${stageObj.tnm} · <strong>${l.chosenSurgery}:</strong> ${getText('surgeryPlan')}</p>`; const result=$('stageResult'); if(stageObj.stage.includes('Ⅳ'))result.style.background='linear-gradient(105deg,#f7e5e8 0%,#f0d5da 100%)'; else if(stageObj.stage.includes('Ⅲ'))result.style.background='linear-gradient(105deg,#fdefe0 0%,#f8e2cf 100%)'; else result.style.background='linear-gradient(105deg,#e2f0f5 0%,#d4e9ef 100%)'; }
-  function reset(){ $('histology').value='DTC'; $('ageGroup').value='<55'; $('tStage').value='T1a'; $('nStage').value='N0'; $('mStage').value='M0'; $('surgeryPlan').value='notSelected'; updateAll();}
-  function copySummary(){const stageObj=computeStage(),risk=computeRisk(stageObj),l=labels[lang]; const text=[l.title,`${l.tnm}: ${stageObj.tnm}`,`${l.stageBadge}: ${stageObj.stage} - ${stageObj.desc}`,`${l.risk}: ${l.riskLevels[risk]}`,`${l.chosenSurgery}: ${getText('surgeryPlan')}`].join('\n'); navigator.clipboard.writeText(text).then(()=>alert(lang==='zh'?'✅ 摘要已复制':'✅ Summary copied')).catch(()=>alert(text));}
-  document.querySelectorAll('.section-header').forEach(h=>h.addEventListener('click',()=>{const t=$(h.dataset.target); t.classList.toggle('open'); h.querySelector('.collapse-icon').style.transform=t.classList.contains('open')?'rotate(180deg)':'rotate(0deg)';}));
-  ['histology','ageGroup','tStage','nStage','mStage','surgeryPlan'].forEach(id=>$(id).addEventListener('change',updateAll));
-  $('langBtn').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh'; populateOptions(); updateStatic(); updateAll();});
-  $('explainBtn').addEventListener('click',()=>{explainVisible=!explainVisible; updateStatic();});
-  $('printBtn').addEventListener('click',()=>window.print()); $('copyBtn').addEventListener('click',copySummary); $('resetBtn').addEventListener('click',reset);
-  populateOptions(); updateStatic(); reset();
+
+    function computeStage(hist, age, tVal, nVal, mVal) {
+        const t = parseT(tVal);
+        const isM1 = mVal === 'M1';
+        const anyN1 = nVal === 'N1a' || nVal === 'N1b';
+        let key = 'I', zh = 'Ⅰ 期', en = 'Stage I', descZh = '', descEn = '';
+
+        if (hist === 'DTC') {
+            if (age === '<55') {
+                if (isM1) { key = 'II'; zh = 'Ⅱ 期'; en = 'Stage II'; descZh = 'DTC <55岁 · 任何 T/N，M1'; descEn = 'DTC <55y · Any T/N, M1'; }
+                else { key = 'I'; zh = 'Ⅰ 期'; en = 'Stage I'; descZh = 'DTC <55岁 · 任何 T/N，M0'; descEn = 'DTC <55y · Any T/N, M0'; }
+            } else {
+                if (isM1) { key = 'IVB'; zh = 'ⅣB 期'; en = 'Stage IVB'; descZh = 'DTC ≥55岁 · 任何 T/N，M1'; descEn = 'DTC ≥55y · Any T/N, M1'; }
+                else if (t.main === 'T4' && t.sub === 'b') { key = 'IVA'; zh = 'ⅣA 期'; en = 'Stage IVA'; descZh = 'DTC ≥55岁 · T4b 任何 N M0'; descEn = 'DTC ≥55y · T4b Any N M0'; }
+                else if (t.main === 'T4' && t.sub === 'a') { key = 'III'; zh = 'Ⅲ 期'; en = 'Stage III'; descZh = 'DTC ≥55岁 · T4a 任何 N M0'; descEn = 'DTC ≥55y · T4a Any N M0'; }
+                else if (t.main === 'T3') { key = 'II'; zh = 'Ⅱ 期'; en = 'Stage II'; descZh = `DTC ≥55岁 · ${tVal} 任何 N M0`; descEn = `DTC ≥55y · ${tVal} Any N M0`; }
+                else if ((t.main === 'T0' || t.main === 'T1' || t.main === 'T2') && anyN1) { key = 'II'; zh = 'Ⅱ 期'; en = 'Stage II'; descZh = `DTC ≥55岁 · ${tVal} ${nVal} M0`; descEn = `DTC ≥55y · ${tVal} ${nVal} M0`; }
+                else { key = 'I'; zh = 'Ⅰ 期'; en = 'Stage I'; descZh = `DTC ≥55岁 · ${tVal} N0 M0`; descEn = `DTC ≥55y · ${tVal} N0 M0`; }
+            }
+        } else if (hist === 'MTC') {
+            if (isM1) { key = 'IVC'; zh = 'ⅣC 期'; en = 'Stage IVC'; descZh = 'MTC · 任何 T/N，M1'; descEn = 'MTC · Any T/N, M1'; }
+            else if (t.main === 'T4' && t.sub === 'b') { key = 'IVB'; zh = 'ⅣB 期'; en = 'Stage IVB'; descZh = 'MTC · T4b 任何 N M0'; descEn = 'MTC · T4b Any N M0'; }
+            else if (t.main === 'T4' && t.sub === 'a') { key = 'IVA'; zh = 'ⅣA 期'; en = 'Stage IVA'; descZh = 'MTC · T4a 任何 N M0'; descEn = 'MTC · T4a Any N M0'; }
+            else if (nVal === 'N1b') { key = 'IVA'; zh = 'ⅣA 期'; en = 'Stage IVA'; descZh = `MTC · ${tVal} N1b M0`; descEn = `MTC · ${tVal} N1b M0`; }
+            else if (nVal === 'N1a') { key = 'III'; zh = 'Ⅲ 期'; en = 'Stage III'; descZh = `MTC · ${tVal} N1a M0`; descEn = `MTC · ${tVal} N1a M0`; }
+            else if (t.main === 'T2' || t.main === 'T3') { key = 'II'; zh = 'Ⅱ 期'; en = 'Stage II'; descZh = `MTC · ${tVal} N0 M0`; descEn = `MTC · ${tVal} N0 M0`; }
+            else { key = 'I'; zh = 'Ⅰ 期'; en = 'Stage I'; descZh = `MTC · ${tVal} N0 M0`; descEn = `MTC · ${tVal} N0 M0`; }
+        } else {
+            // ATC: all Stage IV
+            if (isM1) { key = 'IVC'; zh = 'ⅣC 期'; en = 'Stage IVC'; descZh = 'ATC · 任何 T/N，M1（远处转移）'; descEn = 'ATC · Any T/N, M1 (Distant metastasis)'; }
+            else if ((t.main === 'T3' && t.sub === 'b') || t.main === 'T4' || anyN1) { key = 'IVB'; zh = 'ⅣB 期'; en = 'Stage IVB'; descZh = 'ATC · T3b/T4 或 N1，M0（局部晚期）'; descEn = 'ATC · T3b/T4 or N1, M0 (Locally advanced)'; }
+            else { key = 'IVA'; zh = 'ⅣA 期'; en = 'Stage IVA'; descZh = 'ATC · T1–T3a N0 M0（局限于甲状腺内）'; descEn = 'ATC · T1–T3a N0 M0 (Intrathyroidal)'; }
+        }
+        return { key, zh, en, descZh, descEn, tnm: `${tVal} ${nVal} ${mVal}` };
+    }
+
+    function computeRiskTier(x, stageObj) {
+        const t = parseT(x.tVal);
+        if (x.histology === 'ATC') return 'advanced';
+        if (x.mStage === 'M1' || x.rairStatus === 'yes') return 'advanced';
+        if (x.histology === 'MTC') {
+            if (stageObj.key.startsWith('IV')) return 'advanced';
+            if (stageObj.key === 'III') return 'high';
+            if (stageObj.key === 'II') return 'intermediate';
+            return 'low';
+        }
+        // DTC ATA 2025 Risk Stratification (independent of <55 AJCC Stage I)
+        if (t.main === 'T4' || x.dynamicResponse === 'structural') return 'high';
+        if (x.nStage === 'N1b' || x.aggressiveHist === 'yes' || (t.main === 'T3' && t.sub === 'b')) return 'intermediate';
+        if (x.nStage === 'N1a' || (t.main === 'T3' && t.sub === 'a') || x.dynamicResponse === 'biochemical') return 'intermediate';
+        return 'low';
+    }
+
+    return { parseT, computeStage, computeRiskTier };
+})();
+
+/* ==========================================================================
+   Unified Bilingual UI & Clinical Decision Support Controller
+   ========================================================================== */
+(function () {
+    let uiLang = 'zh';
+    let helpVisible = true;
+    let outputExpanded = true;
+    let allInputsCollapsed = false;
+
+    const L = (zh, en) => (uiLang === 'en' ? en : zh);
+
+    const fieldIds = [
+        'histology', 'ageGroup', 'tStage', 'nStage', 'mStage', 'aggressiveHist',
+        'surgeryPlan', 'dynamicResponse', 'rairStatus', 'molecularDriver', 'cardioBoneRisk', 'calcitoninLevel'
+    ];
+    const el = Object.fromEntries(fieldIds.map(id => [id, document.getElementById(id)]));
+
+    const labelsDict = {
+        histology: ['病理类型', 'Histology'],
+        ageGroup: ['诊断年龄（仅 DTC 分期用）', 'Age at diagnosis (DTC only)'],
+        tStage: ['原发肿瘤 T', 'Primary tumor (T)'],
+        nStage: ['区域淋巴结 N', 'Regional nodes (N)'],
+        mStage: ['远处转移 M', 'Distant metastasis (M)'],
+        aggressiveHist: ['高侵袭病理/包膜外侵犯', 'Aggressive histology / ENE'],
+        surgeryPlan: ['手术方式 / 临床路径', 'Surgery / clinical pathway'],
+        dynamicResponse: ['动态疗效反应（DTC）', 'Dynamic response (DTC)'],
+        rairStatus: ['碘难治状态（RAIR-DTC）', 'RAI-refractory (RAIR-DTC)'],
+        molecularDriver: ['核心分子驱动变异', 'Molecular driver alteration'],
+        cardioBoneRisk: ['心房颤动 / 骨质疏松高风险', 'AFib / osteoporosis high risk'],
+        calcitoninLevel: ['术后降钙素 Ctn（仅 MTC）', 'Post-op calcitonin (MTC only)']
+    };
+
+    const optionEN = {
+        histology: { DTC: 'Differentiated thyroid cancer (DTC: PTC/FTC/Oncocytic)', MTC: 'Medullary thyroid cancer (MTC)', ATC: 'Anaplastic thyroid cancer (ATC)' },
+        ageGroup: { '<55': '<55 years', '>=55': '≥55 years' },
+        tStage: { T0: 'T0 (no evidence of primary tumor)', T1a: 'T1a (≤1 cm, intrathyroidal)', T1b: 'T1b (>1–2 cm, intrathyroidal)', T2: 'T2 (>2–4 cm, intrathyroidal)', T3a: 'T3a (>4 cm, intrathyroidal)', T3b: 'T3b (gross strap muscle invasion)', T4a: 'T4a (subcutaneous/larynx/trachea/esophagus/RLN)', T4b: 'T4b (prevertebral fascia/carotid/mediastinal vessels)' },
+        nStage: { N0: 'N0 (no regional nodal metastasis)', N1a: 'N1a (level VI/VII central/upper mediastinal)', N1b: 'N1b (lateral neck / retropharyngeal)' },
+        mStage: { M0: 'M0 (no distant metastasis)', M1: 'M1 (distant metastasis present)' },
+        aggressiveHist: { no: 'No / classic low-risk histology', yes: 'Yes (tall-cell/hobnail/columnar/PDTC/extensive VI/ENE)' },
+        surgeryPlan: {
+            notSelected: 'Not selected / pending MDT',
+            activeSurveillance: 'Active surveillance (low-risk cT1aN0M0 DTC only)',
+            lobectomy: 'Lobectomy ± isthmusectomy (confined low-risk DTC only)',
+            totalThyroidectomy: 'Total / near-total thyroidectomy',
+            centralDissection: 'Total thyroidectomy + central neck dissection',
+            lateralDissection: 'Total thyroidectomy + central & lateral dissection',
+            invasiveResection: 'Invasive structure resection / airway MDT (T4a/T4b)',
+            unresectablePalliative: 'Unresectable / neoadjuvant conversion / systemic pathway'
+        },
+        dynamicResponse: {
+            initial: 'Initial / post-op pending',
+            excellent: 'Excellent response (no biochemical/structural evidence)',
+            indeterminate: 'Indeterminate response (nonspecific findings)',
+            biochemical: 'Biochemical incomplete (elevated Tg/TgAb, neg imaging)',
+            structural: 'Structural incomplete (persistent/recurrent lesion)'
+        },
+        rairStatus: { na: 'N/A / RAI-avid or not applicable', yes: 'Yes (confirmed/suspected progressive RAIR-DTC)' },
+        molecularDriver: {
+            unknown: 'Unknown / not tested',
+            braf: 'BRAF V600E mutation',
+            ret_mut: 'RET mutation (germline/somatic MTC)',
+            ret_fus: 'RET fusion (DTC / ATC)',
+            ntrk: 'NTRK fusion',
+            alk_other: 'ALK fusion / TMB-H / MSI-H',
+            wildtype: 'Driver-negative / wild-type'
+        },
+        cardioBoneRisk: { no: 'No / standard tolerance', yes: 'Yes (age ≥65, AFib, osteoporosis, CAD)' },
+        calcitoninLevel: { na: 'N/A / pre-op pending', undetectable: 'Undetectable / normal', low_pos: 'Detectable <150 pg/mL', high_pos: '≥150 pg/mL (cross-sectional imaging needed)' }
+    };
+
+    const helpInfo = {
+        histology: { zh: 'DTC 含乳头状、滤泡状及嗜酸细胞癌（原 Hürthle 细胞癌）；MTC 与 ATC 具有独立分期和治疗路径。', en: 'DTC includes PTC, FTC, and oncocytic carcinoma; MTC and ATC have separate staging and pathways.' },
+        ageGroup: { zh: 'AJCC 第8版仅对 DTC 采用 55 岁年龄截断（<55岁仅分 I/II 期）；MTC 与 ATC 自动禁用年龄分层。', en: 'AJCC 8th uses the 55-year cutoff for DTC only; disabled automatically for MTC and ATC.' },
+        tStage: { zh: 'T3b 为肉眼侵犯带状肌；T4a 侵犯喉/气管/食管/喉返神经；T4b 侵犯椎前筋膜或包绕大血管。', en: 'T3b: gross strap muscle; T4a: larynx/trachea/esophagus/RLN; T4b: prevertebral fascia/major vessels.' },
+        nStage: { zh: 'N1a 为 VI/VII 区中央区/上纵隔淋巴结；N1b 为单侧/双侧/对侧侧颈或咽后淋巴结。', en: 'N1a: central/upper mediastinal (VI/VII); N1b: lateral neck or retropharyngeal nodes.' },
+        mStage: { zh: 'M1 提示存在肺、骨、脑等远处转移。', en: 'M1 indicates distant metastasis (lung, bone, brain, etc.).' },
+        aggressiveHist: { zh: '不改变 AJCC 分期，但直接将 DTC 复发风险提升至 ATA 中高危并影响腺叶切/RAI 决策。', en: 'Does not change AJCC stage, but elevates ATA recurrence risk and impacts lobectomy/RAI.' },
+        surgeryPlan: { zh: '严格联动随访规则：主动监测不测 Tg/不做 RAI；腺叶切除不做 RAI 且不套用全切 Tg <0.2 阈值。', en: 'Strictly linked to follow-up: Active surveillance omits Tg/RAI; lobectomy omits RAI and TT Tg cutoffs.' },
+        dynamicResponse: { zh: 'ATA 2025 核心理念：即便初始中危，达满意反应（Excellent）后 TSH 可放宽至 0.5–2.0 mU/L。', en: 'Core ATA 2025 DATA principle: Excellent response allows TSH relaxation to 0.5–2.0 mU/L.' },
+        rairStatus: { zh: '碘难治性进展期 DTC 需启动分子检测及靶向/MKI（仑伐替尼、卡博替尼等）系统治疗评估。', en: 'Progressive RAIR-DTC triggers molecular testing and MKI/driver-targeted systemic therapy.' },
+        molecularDriver: { zh: 'ATC 确诊后须尽快（目标≤7天）查 BRAF V600E；所有 MTC 必须查胚系 RET 排除 MEN2。', en: 'Urgent BRAF V600E for ATC (target ≤7d); mandatory germline RET testing for all MTC.' },
+        cardioBoneRisk: { zh: '合并房颤、高龄或骨松时，TSH 抑制目标应适度放宽（如 0.1–0.5 或 0.5–2.0 mU/L）以防心血管/骨折风险。', en: 'Relaxes TSH suppression targets to prevent AFib, cardiac events, and osteoporotic fractures.' },
+        calcitoninLevel: { zh: 'MTC 术后 2-3 个月查基线降钙素与 CEA；≥150 pg/mL 启动全身影像；无结构病灶不单因指标升高用靶向药。', en: 'Check baseline Ctn/CEA at 2-3m post-op; ≥150 pg/mL triggers imaging; no systemic drug for biomarkers alone.' }
+    };
+
+    const riskLabels = {
+        low: ['ATA / 临床低危参考', 'Low-Risk Reference'],
+        intermediate: ['ATA / 临床中危参考', 'Intermediate-Risk Reference'],
+        high: ['ATA / 临床高危参考', 'High-Risk Reference'],
+        advanced: ['晚期 / 进展期 / ATC 路径', 'Advanced / Progressive / ATC']
+    };
+
+    function showToast(msg) {
+        const container = document.getElementById('toastContainer');
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = msg;
+        container.appendChild(t);
+        setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.25s'; setTimeout(() => t.remove(), 260); }, 2300);
+    }
+
+    function getInputs() {
+        return Object.fromEntries(fieldIds.map(id => [id, el[id].value]));
+    }
+
+    function optDisplay(id) {
+        const node = el[id];
+        return node && node.options[node.selectedIndex] ? node.options[node.selectedIndex].textContent : '';
+    }
+
+    function renderCard(title, status, detail, cls) {
+        return `<div class="decision-card ${cls}"><strong>${title}</strong><span class="dc-status">${status}</span><small>${detail}</small></div>`;
+    }
+
+    function renderTable(title, headers, rows, note = '') {
+        if (!rows.length) return '';
+        return `<h4>${title}</h4><div class="table-wrap"><table class="mini-table"><thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 1 ? '<span class="val-strong">' + c + '</span>' : c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${note ? `<div class="help-text" style="margin-top:-6px;margin-bottom:12px;"><b>${L('指南备注：', 'Guideline Note: ')}</b>${note}</div>` : ''}`;
+    }
+
+    function buildDecisionOutput(x, stageObj, risk) {
+        const t = ThyroidToolCore.parseT(x.tStage);
+        const isDTC = x.histology === 'DTC';
+        const isMTC = x.histology === 'MTC';
+        const isATC = x.histology === 'ATC';
+        const isAS = x.surgeryPlan === 'activeSurveillance';
+        const isLobe = x.surgeryPlan === 'lobectomy';
+
+        // 1. Conflict & Critical Safety Alerts
+        const alerts = [];
+        if (isMTC) {
+            alerts.push(L(
+                '【MTC 术前安全红线】所有 MTC 患者术前必须筛查嗜铬细胞瘤（血浆/24h尿游离甲氧基肾上腺素）与甲状旁腺功能亢进（血钙/PTH），若合并嗜铬细胞瘤必须先切除肾上腺病灶；并常规行胚系 RET 基因检测排除 MEN2A/2B。',
+                '[MTC Pre-op Red Line] Screen ALL MTC patients for pheochromocytoma (plasma/urine metanephrines) and hyperparathyroidism (Ca/PTH) BEFORE thyroid surgery; perform germline RET testing to rule out MEN2A/2B.'
+            ));
+            if (isAS || isLobe) {
+                alerts.push(L('【路径冲突警告】MTC 不适用主动监测或单纯腺叶切除！标准最低术式为全甲状腺切除 + 中央区淋巴结清扫。', '[Pathway Conflict] Active surveillance or lobectomy is CONTRAINDICATED for MTC! Minimum standard is total thyroidectomy + central neck dissection.'));
+            }
+        }
+        if (isATC) {
+            alerts.push(L(
+                '【ATC 急症红线】未分化癌进展极快：初诊当天评估气道/声带/吞咽安全，立即送检 BRAF V600E（快速 IHC + NGS，目标 ≤7天）并启动多学科 MDT。',
+                '[ATC Emergency] Same-day airway/vocal cord/swallowing assessment, urgent BRAF V600E testing (rapid IHC + NGS, target ≤7 days), and immediate MDT.'
+            ));
+            if (isAS || isLobe) {
+                alerts.push(L('【路径冲突警告】ATC 严禁选择主动监测或腺叶切除！', '[Pathway Conflict] Active surveillance or lobectomy is strictly contraindicated in ATC!'));
+            }
+        }
+        if (isDTC) {
+            if (isAS && (x.tStage !== 'T1a' || x.nStage !== 'N0' || x.mStage !== 'M0' || x.aggressiveHist === 'yes')) {
+                alerts.push(L('【主动监测越界提示】ATA 2025 主动监测仅限局限于甲状腺内的低危 cT1a（≤1 cm）N0 M0 肿瘤；当前存在 >1cm、淋巴结/远处转移或高侵袭特征，不建议主动监测。', '[Active Surveillance Alert] ATA 2025 active surveillance is restricted to intrathyroidal low-risk cT1a (≤1 cm) N0 M0; current features exceed criteria.'));
+            }
+            if (isLobe && (t.main === 'T3' || t.main === 'T4' || x.nStage !== 'N0' || x.mStage === 'M1' || x.aggressiveHist === 'yes')) {
+                alerts.push(L('【腺叶切除风险提示】存在 >4cm（T3a）、带状肌/周围侵犯（T3b/T4）、淋巴结/远处转移或高侵袭病理时，通常推荐全/近全甲状腺切除（以便后续 RAI 与 Tg 监测）。', '[Lobectomy Caution] >4 cm, ETE, N1/M1, or aggressive histology generally favors total thyroidectomy over lobectomy.'));
+            }
+            if (x.ageGroup === '<55' && (x.nStage === 'N1b' || t.main === 'T4' || t.sub === 'b')) {
+                alerts.push(L('【分期与复发风险分离提示】<55 岁患者虽在 AJCC 第8版归为 I 期（死亡风险极低），但合并 N1b/T3b/T4 时仍属 ATA 中高复发风险，切勿因 I 期而忽视术后随访与 RAI 评估。', '[Stage vs Risk Separation] Patients <55y are AJCC Stage I (very low mortality), yet N1b/T3b/T4 still carries intermediate/high ATA recurrence risk.'));
+            }
+        }
+
+        // 2. Summary Two-Column Box
+        let html = `<div class="two-column">
+            <div class="note-box">
+                <strong>${L('分期与风险摘要', 'Staging & Risk Summary')}</strong><br>
+                ${L('AJCC8 解剖分期', 'AJCC8 Stage')}：<b>${L(stageObj.zh, stageObj.en)}</b>（${stageObj.tnm}）<br>
+                ${L('临床/复发参考层级', 'Reference Tier')}：<b>${L(riskLabels[risk][0], riskLabels[risk][1])}</b><br>
+                ${L('动态疗效反应', 'Dynamic Response')}：${isDTC ? optDisplay('dynamicResponse') : L('仅 DTC 适用', 'DTC only')}<br>
+                ${L('已选路径', 'Selected Pathway')}：${optDisplay('surgeryPlan')}
+            </div>
+            <div class="note-box">
+                <strong>${L('关键病理与分子变量', 'Key Pathology & Molecular Variables')}</strong><br>
+                ${L('病理类型', 'Histology')}：${optDisplay('histology')}<br>
+                ${L('高侵袭特征 / 碘难治', 'Aggressive / RAIR')}：${optDisplay('aggressiveHist')} · ${optDisplay('rairStatus')}<br>
+                ${L('分子驱动变异', 'Molecular Driver')}：${optDisplay('molecularDriver')}<br>
+                ${L('心骨高风险 / 降钙素', 'Cardio-Bone / Ctn')}：${optDisplay('cardioBoneRisk')} · ${isMTC ? optDisplay('calcitoninLevel') : L('非 MTC', 'Non-MTC')}
+            </div>
+        </div>`;
+
+        // 3. Direct Clinical Decision Cards
+        const cards = [];
+        if (isDTC) {
+            // TSH Card (ATA 2025 Dynamic Response + Cardio/Bone Adjustment)
+            let tshTarget = '0.5–2.0 mU/L', tshCls = 'decision-yes', tshNote = L('低危或达满意反应（Excellent）无需长期低于参考下限抑制（ATA 2025）。', 'No routine suppression below normal for low-risk or Excellent response (ATA 2025).');
+            if (isAS) {
+                tshTarget = L('无需 TSH 抑制（维持正常）', 'No Suppression (Keep Normal)');
+                tshCls = 'decision-no';
+                tshNote = L('主动监测期不常规予 LT4 抑制治疗，且不常规查 Tg/TgAb（ATA 2025）。', 'No routine LT4 suppression or serum Tg/TgAb during active surveillance (ATA 2025).');
+            } else if (x.dynamicResponse === 'excellent') {
+                tshTarget = '0.5–2.0 mU/L';
+                tshCls = 'decision-yes';
+                tshNote = L('动态疗效达满意反应，即使初始中危也可安全降级至正常低值范围。', 'Excellent response allows safe TSH de-escalation even in initial intermediate-risk.');
+            } else if (risk === 'high' || risk === 'advanced' || x.dynamicResponse === 'structural') {
+                tshTarget = x.cardioBoneRisk === 'yes' ? '0.1–0.5 mU/L' : '<0.1 mU/L';
+                tshCls = 'decision-urgent';
+                tshNote = x.cardioBoneRisk === 'yes'
+                    ? L('因合并房颤/骨松高风险，由 <0.1 适度放宽至 0.1–0.5 mU/L 平衡安全。', 'Relaxed from <0.1 to 0.1–0.5 mU/L due to AFib/osteoporosis risk.')
+                    : L('高危/结构不完全反应需强抑制，调剂后 6–8 周复查 TSH/FT4。', 'Strong suppression for high-risk/structural disease; recheck TSH/FT4 in 6–8w.');
+            } else if (risk === 'intermediate' || x.dynamicResponse === 'biochemical' || x.dynamicResponse === 'indeterminate') {
+                tshTarget = x.cardioBoneRisk === 'yes' ? '0.5–2.0 mU/L' : '0.1–0.5 mU/L';
+                tshCls = 'decision-maybe';
+                tshNote = x.cardioBoneRisk === 'yes'
+                    ? L('合并心骨高风险，优先放宽至正常低值（0.5–2.0 mU/L）。', 'Relaxed to 0.5–2.0 mU/L given cardiac/bone comorbidity.')
+                    : L('中危/生化不完全期轻度抑制；后续随动态反应再评估降级。', 'Mild suppression initially; re-evaluate de-escalation by dynamic response.');
+            }
+            cards.push(renderCard(L('LT4 / TSH 控制目标', 'LT4 / TSH Target'), tshTarget, tshNote, tshCls));
+
+            // RAI Card (Strictly Linked to Surgery)
+            if (isAS || isLobe) {
+                cards.push(renderCard(L('放射性碘治疗（RAI）', 'Radioactive Iodine (RAI)'), L('不适用', 'Not Applicable'), isAS ? L('主动监测无需 RAI。', 'Not applicable for active surveillance.') : L('腺叶切除后不可行 RAI；若病理提示高危需先评估补全切除。', 'Not applicable after lobectomy without completion thyroidectomy.'), 'decision-no'));
+            } else if (risk === 'low') {
+                cards.push(renderCard(L('放射性碘治疗（RAI）', 'Radioactive Iodine (RAI)'), L('不常规推荐（ATA 2025）', 'Not Routinely Recommended'), L('低危 DTC 术后常规免除 RAI，避免唾液腺/泪道损伤及继发肿瘤风险。', 'Omit routine RAI in low-risk DTC per ATA 2025 de-escalation.'), 'decision-no'));
+            } else if (risk === 'intermediate') {
+                cards.push(renderCard(L('放射性碘治疗（RAI）', 'Radioactive Iodine (RAI)'), L('选择性考虑（术后 6-12 周评估）', 'Selective Consideration'), L('结合术后病理、刺激/非刺激 Tg、TgAb 及颈部超声综合决定。', 'Guide selectively by post-op pathology, Tg/TgAb, and neck US.'), 'decision-maybe'));
+            } else {
+                cards.push(renderCard(L('放射性碘治疗（RAI）', 'Radioactive Iodine (RAI)'), x.rairStatus === 'yes' ? L('已碘难治：停止无效 RAI', 'RAIR: Stop Futile RAI') : L('推荐（除非碘难治）', 'Recommended (Unless RAIR)'), x.rairStatus === 'yes' ? L('转入分子检测与靶向/MKI 系统治疗路径。', 'Transition to molecular testing and systemic therapy.') : L('高危或 M1 推荐 RAI；准备期目标 TSH >30 mIU/L。', 'Recommended for high-risk/M1; target TSH >30 mIU/L for preparation.'), x.rairStatus === 'yes' ? 'decision-no' : 'decision-yes'));
+            }
+
+            // Systemic / Targeted Card for DTC
+            if (x.rairStatus === 'yes' || x.mStage === 'M1') {
+                const drv = x.molecularDriver;
+                const sysText = drv === 'ret_fus' ? L('首选 RET 抑制剂（塞普替尼/普拉替尼）', 'Preferred: RET inhibitor (Selpercatinib/Pralsetinib)')
+                    : drv === 'ntrk' ? L('首选 NTRK 抑制剂（拉罗替尼/恩曲替尼）', 'Preferred: NTRK inhibitor (Larotrectinib/Entrectinib)')
+                    : drv === 'braf' ? L('可评估达拉非尼 + 曲美替尼 或 仑伐替尼', 'Assess Dabrafenib+Trametinib or Lenvatinib')
+                    : L('一线首选仑伐替尼（或索拉非尼/多纳非尼）；二线卡博替尼', '1L Lenvatinib (preferred) / Sorafenib; 2L Cabozantinib');
+                cards.push(renderCard(L('RAIR-DTC 系统/靶向治疗', 'RAIR-DTC Systemic Therapy'), sysText, L('仅用于影像学进展、有症状或高负荷病灶；惰性无症状病灶可继续主动监测。', 'Reserve for progressive, symptomatic, or high-burden disease.'), 'decision-yes'));
+            }
+        } else if (isMTC) {
+            cards.push(renderCard(L('LT4 / TSH 目标', 'LT4 / TSH Target'), '0.5–4.0 mU/L', L('MTC 来源滤泡旁 C 细胞，TSH 抑制无效，仅做正常甲状腺素替代。', 'C-cell origin: TSH suppression has NO antitumor effect; maintain euthyroidism.'), 'decision-yes'));
+            cards.push(renderCard(L('标准手术路径', 'Standard Surgery'), L('全甲状腺切除 + 中央区清扫', 'Total Thyroidectomy + CND'), L('临床 N1b 或高降钙素水平时联合同侧/双侧侧颈清扫；术前必排嗜铬细胞瘤。', 'Add lateral dissection for cN1b/high Ctn; rule out pheochromocytoma pre-op.'), 'decision-yes'));
+            const mtcSys = x.molecularDriver === 'ret_mut' ? L('首选高选择性 RET 抑制剂（塞普替尼/普拉替尼）', 'Preferred: Selpercatinib / Pralsetinib (RET+)') : L('凡德他尼 / 卡博替尼（国内可选安罗替尼）', 'Vandetanib / Cabozantinib (Anlotinib in China)');
+            cards.push(renderCard(L('进展期/转移性 MTC 靶向治疗', 'Advanced MTC Systemic'), (x.mStage === 'M1' || stageObj.key.startsWith('IV')) ? mtcSys : L('无结构进展不启动靶向药', 'No Drug Without Structural Progression'), L('NCCN 明确不推荐仅因降钙素/CEA 升高而无影像学结构病灶时启动系统治疗。', 'NCCN advises AGAINST systemic therapy for rising Ctn/CEA without structural disease.'), (x.mStage === 'M1' || stageObj.key.startsWith('IV')) ? 'decision-yes' : 'decision-no'));
+        } else {
+            // ATC
+            cards.push(renderCard(L('急症气道与 MDT', 'Emergency Airway & MDT'), L('当天评估气道/吞咽/声带', 'Same-Day Airway/Swallowing Eval'), L('评估气管受压与手术可切除性，明确治疗目标与姑息支持。', 'Assess tracheal compromise, resectability, and goals of care.'), 'decision-urgent'));
+            const atcTx = x.molecularDriver === 'braf'
+                ? L('首选达拉非尼 + 曲美替尼（含新辅助转化机会）', 'Preferred: Dabrafenib + Trametinib (incl. Neoadjuvant)')
+                : x.molecularDriver === 'ret_fus' ? L('RET 抑制剂（塞普替尼/普拉替尼）', 'RET Inhibitor (Selpercatinib/Pralsetinib)')
+                : x.molecularDriver === 'ntrk' ? L('NTRK 抑制剂（拉罗替尼/恩曲替尼）', 'NTRK Inhibitor (Larotrectinib/Entrectinib)')
+                : L('同步放化疗（紫杉醇/多柔比星）或 仑伐替尼 + 帕博利珠单抗', 'Chemoradiation (Paclitaxel/Doxorubicin) or Lenvatinib + Pembrolizumab');
+            cards.push(renderCard(L('ATC 分子靶向 / 全身治疗', 'ATC Targeted / Systemic'), atcTx, L('BRAF V600E 阳性 IVB 期经双靶新辅助缩瘤后可争取 R0/R1 手术切除。', 'Neoadjuvant BRAF/MEK therapy in Stage IVB BRAF+ ATC may enable surgical resection.'), 'decision-yes'));
+            cards.push(renderCard(L('LT4 / TSH 目标', 'LT4 / TSH Target'), '0.5–4.0 mU/L', L('ATC 无需 TSH 抑制，仅维持正常甲状腺功能。', 'No TSH suppression in ATC; maintain normal thyroid function.'), 'decision-no'));
+        }
+
+        html += `<div data-section="direct"><h4>✅ ${L('直接临床决策建议（自动联动术式与指南）', 'Direct Clinical Recommendations')}</h4><div class="decision-grid">${cards.join('')}</div></div>`;
+
+        if (alerts.length) {
+            html += `<div class="danger-box" data-section="warnings"><strong>🚨 ${L('安全红线与临床核对警告', 'Critical Safety Red Lines & Conflict Alerts')}</strong><ul>${alerts.map(a => `<li>${a}</li>`).join('')}</ul></div>`;
+        }
+
+        // 4. Structured Numeric Tables
+        html += `<div data-section="tables">`;
+        if (isDTC) {
+            const fuRows = [];
+            if (isAS) {
+                fuRows.push([L('颈部高频超声', 'Neck Ultrasound'), L('每 6 个月 × 2 年；稳定后每 12–24 个月', 'q6m × 2y; then q12–24m if stable'), L('肿瘤直径增大 ≥3mm 或新发可疑淋巴结转为手术', 'Convert to surgery if ≥3 mm growth or new suspicious LN')]);
+                fuRows.push([L('血清 Tg / TgAb', 'Serum Tg / TgAb'), L('不常规推荐检测（ATA 2025）', 'NOT routinely recommended (ATA 2025)'), L('保留完整甲状腺时 Tg 无特异性', 'Non-specific with intact thyroid gland')]);
+                fuRows.push([L('TSH / LT4', 'TSH / LT4'), L('维持正常参考范围', 'Maintain normal reference range'), L('无甲减时不常规予左甲状腺素抑制', 'No routine LT4 suppression unless hypothyroid')]);
+            } else if (isLobe) {
+                fuRows.push([L('TSH / FT4', 'TSH / FT4'), L('目标 0.5–2.0 mU/L（术后 6–8 周首次）', 'Target 0.5–2.0 mU/L (first at 6–8w)'), L('稳定后每 6–12 个月复查', 'Recheck q6–12m once stable')]);
+                fuRows.push([L('颈部高频超声', 'Neck Ultrasound'), L('术后 6–12 个月首次；稳定后每 12–24 个月', 'First at 6–12m; then q12–24m if negative'), L('评估对侧腺叶及颈部淋巴结', 'Monitor contralateral lobe and cervical nodes')]);
+                fuRows.push([L('血清 Tg / TgAb', 'Serum Tg / TgAb'), L('仅观察纵向趋势（不套用全切 <0.2 阈值）', 'Trend only (do NOT apply TT <0.2 cutoff)'), L('因残留对侧正常腺叶，单次 Tg 绝对值无意义', 'Absolute cutoff invalid due to remaining lobe')]);
+            } else {
+                fuRows.push([L('LT4 / TSH 复查', 'LT4 / TSH Check'), L('调剂后 6–8 周；稳定后每 6–12 个月（高危前2年每 3–6 个月）', '6–8w post-adjustment; q6–12m stable (q3–6m × 2y if high-risk)'), L('依据 ATA 2025 动态疗效与心骨风险实时调整目标', 'Adjust dynamically per ATA 2025 response & cardio-bone risk')]);
+                fuRows.push([L('血清 Tg + TgAb（同步）', 'Serum Tg + TgAb'), risk === 'low' || x.dynamicResponse === 'excellent' ? L('每 6–12 个月；满意反应后每 12–24 个月', 'q6–12m; q12–24m after excellent response') : L('每 3–6 个月', 'Every 3–6 months'), L('全切+RAI 且 TgAb 阴性时，满意反应标准为非刺激 Tg <0.2 ng/mL', 'TT + RAI + neg TgAb excellent response: unstimulated Tg <0.2 ng/mL')]);
+                fuRows.push([L('颈部高频超声', 'Neck Ultrasound'), risk === 'high' || x.dynamicResponse === 'structural' ? L('每 6–12 个月', 'Every 6–12 months') : L('术后 6–12 个月首次；之后每 12–24 个月', 'First at 6–12m; then q12–24m'), L('联合 Tg/TgAb 判定动态疗效反应', 'Combine with Tg/TgAb for dynamic response')]);
+                if (x.rairStatus === 'yes' || x.mStage === 'M1') {
+                    fuRows.push([L('全身疗效影像', 'Response Imaging'), L('CT / MRI / FDG PET-CT：系统治疗期每 8–12 周', 'CT / MRI / PET-CT: every 8–12w on systemic therapy'), L('Tg 升高且碘扫描阴性时优选 FDG PET/CT', 'Prefer FDG PET/CT for rising Tg with negative RAI scan')]);
+                }
+            }
+            html += renderTable(L('📅 DTC 随访与数值目标表（ATA 2025 联动）', '📅 DTC Surveillance & Numeric Targets (ATA 2025)'), [L('监测项目', 'Item'), L('目标值 / 频率', 'Target / Schedule'), L('临床解读要点', 'Interpretation')], fuRows);
+        } else if (isMTC) {
+            const mtcRows = [
+                [L('术前必查（红线）', 'Mandatory Pre-op'), L('血浆/24h尿甲氧基肾上腺素 + 血钙/PTH + 胚系 RET', 'Metanephrines + Ca/PTH + Germline RET'), L('排除嗜铬细胞瘤与 MEN2A/2B', 'Rule out pheochromocytoma & MEN2A/2B')],
+                [L('LT4 / TSH 替代', 'LT4 / TSH'), L('0.5–4.0 mU/L（正常参考范围）', '0.5–4.0 mU/L (euthyroid)'), L('调剂后 6–8 周复查，稳定后 6–12 个月', 'Recheck 6–8w post-change, then q6–12m')],
+                [L('术后基线 Ctn + CEA', 'Baseline Ctn + CEA'), L('术后 2–3 个月首次检测', 'First check at 2–3 months post-op'), L('建立基线并用于后续倍增时间计算', 'Establishes baseline for doubling time')],
+                [L('Ctn 测不出 / 正常', 'Undetectable Ctn'), L('Ctn + CEA：每 6 个月 × 1 年，之后每年', 'Ctn + CEA: q6m × 1y, then annually'), L('无疾病证据路径', 'No evidence of disease pathway')],
+                [L('Ctn 可测 <150 pg/mL', 'Ctn <150 pg/mL'), L('Ctn + CEA 每 3–6 个月；颈部超声每 6–12 个月', 'Ctn + CEA q3–6m; neck US q6–12m'), L('计算倍增时间（<6 个月提示高进展风险）', 'Calculate doubling time (<6m = aggressive)')],
+                [L('Ctn ≥150 pg/mL', 'Ctn ≥150 pg/mL'), L('颈部增强 CT + 胸部 CT + 肝脏增强 MRI/CT + 骨扫描/MRI', 'Neck/chest CT + liver MRI/CT + bone imaging'), L('定位结构病灶；无结构进展不启动靶向药', 'Locate structural disease before systemic Rx')]
+            ];
+            html += renderTable(L('📅 MTC 术前安全、降钙素与随访路径', '📅 MTC Pre-op Safety, Calcitonin & Follow-up'), [L('项目', 'Item'), L('数值阈值 / 频率', 'Threshold / Timing'), L('临床要点', 'Notes')], mtcRows);
+        } else {
+            const atcRows = [
+                [L('气道 / 声带 / 吞咽', 'Airway / Swallowing'), L('初诊当天立即评估', 'Same day at presentation'), L('必要时耳鼻喉/胸外/麻醉联合制定气道预案', 'Urgent ENT/thoracic airway backup')],
+                [L('分子检测（快检）', 'Urgent Molecular'), L('BRAF V600E（IHC + NGS）目标 ≤7 天；同步查 RET/NTRK/ALK/PD-L1', 'BRAF V600E ≤7d; plus RET/NTRK/ALK/PD-L1'), L('决定是否立即启动达拉非尼 + 曲美替尼', 'Dictates immediate dabrafenib + trametinib')],
+                [L('全身分期与疗效影像', 'Staging / Response'), L('基线颈胸腹增强 CT / PET-CT + 脑 MRI；治疗中每 6–8 周', 'Baseline CT/PET-CT + brain MRI; q6–8w on Rx'), L('快速评估缩瘤及手术转化窗口', 'Assess rapid response & surgical window')],
+                [L('药物毒性监测', 'Toxicity Review'), L('靶向/化疗启动后每 2–4 周评估发热、血压、肝肾功、血象、心电图', 'q2–4w: pyrexia, BP, LFTs, CBC, ECG'), L('达拉非尼+曲美替尼重点管理发热反应', 'Manage pyrexia closely on BRAF/MEK')]
+            ];
+            html += renderTable(L('⚡ ATC 紧急评估、分子检测与复查节奏', '⚡ ATC Urgent Assessment & Monitoring'), [L('项目', 'Item'), L('时间窗 / 频率', 'Window / Interval'), L('临床要点', 'Notes')], atcRows);
+        }
+
+        // Common Drug Pool
+        html += `<div class="drug-pool">
+            <strong>${L('甲状腺癌系统治疗与靶向药物参考池（NCCN 2025-2026 / ATA 2025 / CSCO 2025）：', 'Systemic & Targeted Therapy Drug Pool (NCCN 2025-2026 / ATA 2025 / CSCO 2025):')}</strong><br>
+            <b>${L('RAIR-DTC 多靶点激酶抑制剂（MKI）', 'RAIR-DTC MKIs')}：</b>${L('仑伐替尼（1L 优选）、索拉非尼、多纳非尼（中国获批）、安罗替尼（中国）、卡博替尼（2L）。', 'Lenvatinib (1L preferred), sorafenib, donafenib (China), anlotinib (China), cabozantinib (2L).')}<br>
+            <b>${L('基因驱动精准靶向', 'Driver-Directed Targeted')}：</b>${L('RET 突变/融合（塞普替尼、普拉替尼）；NTRK 融合（拉罗替尼、恩曲替尼）；BRAF V600E（达拉非尼 + 曲美替尼）；ALK 融合（克唑替尼/阿来替尼等）。', 'RET (selpercatinib, pralsetinib); NTRK (larotrectinib, entrectinib); BRAF V600E (dabrafenib + trametinib).')}<br>
+            <b>${L('MTC 多靶点药物', 'MTC MKIs')}：</b>${L('凡德他尼、卡博替尼、安罗替尼（中国获批，RET 野生型或无高选择性 RET 抑制剂时）。', 'Vandetanib, cabozantinib, anlotinib (China).')}<br>
+            <b>${L('ATC 化疗 / 免疫', 'ATC Chemo / IO')}：</b>${L('紫杉醇、多西他赛、多柔比星、卡铂/顺铂；帕博利珠单抗（TMB-H/MSI-H 或联合仑伐替尼）。', 'Paclitaxel, docetaxel, doxorubicin, carboplatin/cisplatin; pembrolizumab (TMB-H/MSI-H or + lenvatinib).')}
+        </div></div>`;
+
+        html += `<div class="warning-box" data-section="warnings"><strong>🛡️ ${L('临床使用边界', 'Clinical Boundary')}：</strong>${L('本工具仅供专科辅助参考，不含具体药物剂量，不替代 MDT 讨论与正式处方。术后甲状旁腺功能减退（低钙/PTH）及喉返神经功能需按围手术期规范监测。', 'Decision support only—no drug doses provided. Monitor postoperative hypocalcemia/PTH and RLN function per surgical standards.')}</div>`;
+
+        return html;
+    }
+
+    function updateAll() {
+        const isDTC = el.histology.value === 'DTC';
+        const isMTC = el.histology.value === 'MTC';
+        el.ageGroup.disabled = !isDTC;
+        el.dynamicResponse.disabled = !isDTC;
+        el.rairStatus.disabled = !isDTC;
+        el.calcitoninLevel.disabled = !isMTC;
+
+        const x = getInputs();
+        const stageObj = ThyroidToolCore.computeStage(x.histology, x.ageGroup, x.tStage, x.nStage, x.mStage);
+        const risk = ThyroidToolCore.computeRiskTier(x, stageObj);
+
+        document.getElementById('stageDisplay').textContent = L(stageObj.zh, stageObj.en);
+        document.getElementById('stageDesc').textContent = L(stageObj.descZh, stageObj.descEn);
+        document.getElementById('tnmSummary').textContent = `TNM: ${stageObj.tnm}`;
+        document.getElementById('histSummary').textContent = x.histology;
+
+        const riskEl = document.getElementById('riskSummary');
+        riskEl.textContent = L(riskLabels[risk][0], riskLabels[risk][1]);
+        riskEl.className = 'pill ' + (risk === 'low' ? 'good' : risk === 'intermediate' ? 'warn' : 'bad');
+
+        const respPill = document.getElementById('responsePill');
+        respPill.textContent = isDTC ? optDisplay('dynamicResponse') : isMTC ? `${L('降钙素','Ctn')}: ${optDisplay('calcitoninLevel')}` : L('急症 MDT 路径', 'Urgent MDT Pathway');
+
+        const box = document.getElementById('stageResult');
+        box.classList.remove('stage-I', 'stage-II', 'stage-III', 'stage-IV');
+        const cls = stageObj.key.startsWith('IV') ? 'stage-IV' : stageObj.key === 'III' ? 'stage-III' : stageObj.key === 'II' ? 'stage-II' : 'stage-I';
+        box.classList.add(cls);
+
+        document.getElementById('managementPanel').innerHTML = buildDecisionOutput(x, stageObj, risk);
+    }
+
+    function refreshStaticUI() {
+        document.documentElement.lang = uiLang === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('uiTitle').textContent = L('甲状腺癌 AJCC8 分期与随访用药决策支持', 'Thyroid Cancer AJCC8 Staging & Clinical Decision Support');
+        document.getElementById('uiSubhead').textContent = L(
+            '完整覆盖 DTC（乳头状/滤泡状/嗜酸细胞癌）、MTC、ATC 的 AJCC 第8版分期，接入 ATA 2025 DATA 动态疗效反应分层、术式严格联动（主动监测/腺叶切/全切）、MTC 术前嗜铬细胞瘤安全红线及 BRAF/RET/NTRK 分子靶向路径。零依赖单文件，数据全程本地计算。',
+            'Complete AJCC 8th staging for DTC (PTC/FTC/Oncocytic), MTC, and ATC, integrated with ATA 2025 DATA dynamic response, strict surgery-linked follow-up (active surveillance/lobectomy/TT), MTC pre-op pheochromocytoma safety red line, and BRAF/RET/NTRK targeted therapy. Zero-dependency, 100% local.'
+        );
+        document.getElementById('uiPresetLabel').textContent = L('快速演示场景：', 'Quick Presets:');
+        document.getElementById('uiStageBadge').textContent = L('🧭 AJCC8 分期与临床风险摘要', '🧭 AJCC8 Staging & Clinical Risk Summary');
+        document.getElementById('uiOutputTitle').textContent = L('📋 专业决策支持与随访用药输出', '📋 Professional Decision-Support Output');
+        document.getElementById('copyPlanBtn').textContent = L('📄 复制输出', '📄 Copy Output');
+        document.getElementById('settingsBtn').textContent = L('⚙️ 导出设置', '⚙️ Settings');
+        document.getElementById('printBtn').textContent = L('🖨️ 打印', '🖨️ Print');
+        document.getElementById('exportWordBtn').textContent = L('📄 导出 Word', '📄 Word');
+        document.getElementById('exportExcelBtn').textContent = L('📊 导出 Excel', '📊 Excel');
+        document.getElementById('resetDefaultBtn').textContent = L('↻ 重置默认', '↻ Reset');
+        document.getElementById('toggleAllSectionsBtn').textContent = allInputsCollapsed ? L('↕️ 展开全部输入', '↕️ Expand Inputs') : L('↕️ 折叠全部输入', '↕️ Collapse Inputs');
+        document.getElementById('helpToggleBtn').textContent = helpVisible ? L('🛈 隐藏字段解释', '🛈 Hide Help') : L('🛈 显示字段解释', '🛈 Show Help');
+
+        document.getElementById('secTitle1').textContent = L('病理类型与 AJCC8 TNM 分期', 'Histology & AJCC8 TNM Staging');
+        document.getElementById('secMuted1').textContent = L('自动适配 DTC / MTC / ATC 分期规则，新增 T0 与嗜酸细胞/低分化亚型说明', 'Auto-adapts DTC/MTC/ATC staging rules; supports T0 and aggressive variants');
+        document.getElementById('secTitle2').textContent = L('手术路径、动态疗效反应与分子标志物', 'Surgery, Dynamic Response & Molecular Drivers');
+        document.getElementById('secMuted2').textContent = L('术式严格联动 Tg/RAI/TSH 规则；动态疗效反应直接驱动 TSH 降级或强化', 'Surgery strictly governs Tg/RAI/TSH; dynamic response drives TSH targets');
+
+        document.querySelectorAll('label[data-label]').forEach(lbl => {
+            const key = lbl.getAttribute('data-label');
+            const pair = labelsDict[key];
+            if (!pair) return;
+            const badge = lbl.querySelector('.new-tag');
+            lbl.textContent = uiLang === 'en' ? pair[1] : pair[0];
+            if (badge) { lbl.appendChild(document.createTextNode(' ')); lbl.appendChild(badge); }
+        });
+
+        Object.keys(optionEN).forEach(id => {
+            const node = el[id];
+            if (!node) return;
+            Array.from(node.options).forEach(opt => {
+                if (!opt.dataset.zh) opt.dataset.zh = opt.textContent;
+                opt.textContent = (uiLang === 'en' && optionEN[id][opt.value]) ? optionEN[id][opt.value] : opt.dataset.zh;
+            });
+        });
+
+        document.querySelectorAll('.help-text[data-help-for]').forEach(h => {
+            const item = helpInfo[h.getAttribute('data-help-for')];
+            if (item) h.innerHTML = uiLang === 'en' ? `<b>Note:</b> ${item.en}` : `<b>解释：</b>${item.zh}`;
+        });
+        document.body.classList.toggle('help-hidden', !helpVisible);
+
+        document.querySelectorAll('.section-block[data-collapsible]').forEach(sec => {
+            const ch = sec.querySelector('.section-chevron');
+            if (ch) ch.textContent = sec.classList.contains('collapsed') ? L('展开', 'Expand') : L('折叠', 'Collapse');
+        });
+
+        document.getElementById('uiLegendTitle').textContent = L('📌 核心分期规则与权威参考文献', '📌 Core Staging Rules & Authoritative References');
+        document.getElementById('uiLegendList').innerHTML = uiLang === 'en'
+            ? '<li><b>DTC AJCC8:</b> &lt;55y: M0=I, M1=II. ≥55y: T1-2 N0 M0=I; T1-2 N1 or T3 any N M0=II; T4a=III; T4b=IVA; M1=IVB.</li><li><b>MTC AJCC8:</b> T1 N0=I; T2-3 N0=II; T1-3 N1a=III; T4a or N1b=IVA; T4b=IVB; M1=IVC (no age cutoff).</li><li><b>ATC AJCC8:</b> All Stage IV. T1-3a N0 M0=IVA; T3b/T4 or N1 M0=IVB; M1=IVC.</li><li><b>References:</b> <a href="https://journals.sagepub.com/doi/pdf/10.1177/10507256251363120" target="_blank" rel="noopener">2025 ATA Adult DTC Guidelines</a> · <a href="https://jnccn.org/view/journals/jnccn/23/7/article-e250033.xml" target="_blank" rel="noopener">NCCN Thyroid Carcinoma 2025-2026</a> · CSCO/CACA Thyroid Cancer 2025.</li>'
+            : '<li><b>DTC 分期（AJCC8）：</b>&lt;55岁 M0=Ⅰ期、M1=Ⅱ期；≥55岁 T1-2 N0=Ⅰ期、T1-2 N1 或 T3 任何N=Ⅱ期、T4a=Ⅲ期、T4b=ⅣA期、M1=ⅣB期。</li><li><b>MTC 分期（AJCC8）：</b>T1 N0=Ⅰ期、T2-3 N0=Ⅱ期、T1-3 N1a=Ⅲ期、T4a 或 N1b=ⅣA期、T4b=ⅣB期、M1=ⅣC期（无年龄分层）。</li><li><b>ATC 分期（AJCC8）：</b>全为Ⅳ期；T1-3a N0 M0=ⅣA、T3b/T4 或 N1 M0=ⅣB、M1=ⅣC。</li><li><b>权威文献：</b><a href="https://journals.sagepub.com/doi/pdf/10.1177/10507256251363120" target="_blank" rel="noopener">2025 ATA 成人 DTC 指南</a> · <a href="https://jnccn.org/view/journals/jnccn/23/7/article-e250033.xml" target="_blank" rel="noopener">NCCN 甲状腺癌指南 2025-2026</a> · CSCO/CACA 甲状腺癌诊疗指南 2025。</li>';
+        document.getElementById('uiFootnote').textContent = L(
+            '参考：AJCC 第8版甲状腺癌分期、2025 ATA 成人分化型甲状腺癌指南、ATA MTC/ATC 指南、NCCN Thyroid Carcinoma 2025-2026、CSCO/CACA 2025 甲状腺癌指南。仅供临床参考，不替代处方与 MDT。',
+            'References: AJCC 8th Thyroid Cancer Staging, 2025 ATA Adult DTC Guidelines, ATA MTC/ATC Guidelines, NCCN Thyroid Carcinoma 2025-2026, CSCO/CACA 2025. Professional reference only.'
+        );
+    }
+
+    function initHelpNodes() {
+        Object.keys(helpInfo).forEach(id => {
+            const grp = el[id] && el[id].closest('.select-group');
+            if (!grp || grp.querySelector('.help-text')) return;
+            const d = document.createElement('div');
+            d.className = 'help-text';
+            d.setAttribute('data-help-for', id);
+            grp.appendChild(d);
+        });
+    }
+
+    // Presets
+    function applyPreset(name) {
+        el.histology.value = 'DTC'; el.ageGroup.value = '<55'; el.tStage.value = 'T1a'; el.nStage.value = 'N0'; el.mStage.value = 'M0';
+        el.aggressiveHist.value = 'no'; el.surgeryPlan.value = 'activeSurveillance'; el.dynamicResponse.value = 'initial';
+        el.rairStatus.value = 'na'; el.molecularDriver.value = 'unknown'; el.cardioBoneRisk.value = 'no'; el.calcitoninLevel.value = 'na';
+
+        if (name === 'dtc_int') {
+            el.ageGroup.value = '>=55'; el.tStage.value = 'T2'; el.nStage.value = 'N1b'; el.surgeryPlan.value = 'lateralDissection';
+            el.dynamicResponse.value = 'initial'; el.cardioBoneRisk.value = 'no';
+        } else if (name === 'mtc_ret') {
+            el.histology.value = 'MTC'; el.tStage.value = 'T2'; el.nStage.value = 'N1a'; el.surgeryPlan.value = 'centralDissection';
+            el.molecularDriver.value = 'ret_mut'; el.calcitoninLevel.value = 'low_pos';
+        } else if (name === 'atc_braf') {
+            el.histology.value = 'ATC'; el.tStage.value = 'T4a'; el.nStage.value = 'N1b'; el.surgeryPlan.value = 'unresectablePalliative';
+            el.molecularDriver.value = 'braf';
+        }
+        updateAll();
+        showToast(L('✅ 已加载预设场景', '✅ Preset loaded'));
+    }
+
+    // Export helpers
+    function selectedExportSections() {
+        return new Set(Array.from(document.querySelectorAll('.export-opt')).filter(cb => cb.checked).map(cb => cb.value));
+    }
+    function currentInputRows() {
+        return fieldIds.map(id => [uiLang === 'en' ? labelsDict[id][1] : labelsDict[id][0], optDisplay(id)]);
+    }
+    function buildExportHTML() {
+        const secs = selectedExportSections();
+        let html = `<h1>${L('甲状腺癌 AJCC8 分期与随访用药决策报告 (v2.2.0)', 'Thyroid Cancer AJCC8 Decision Report (v2.2.0)')}</h1><p>${L('生成时间', 'Generated')}: ${new Date().toLocaleString()}</p>`;
+        if (secs.has('summary')) html += `<h2>${L('分期摘要', 'Staging Summary')}</h2>${document.getElementById('stageResult').outerHTML}`;
+        if (secs.has('inputs')) html += `<h2>${L('输入参数', 'Input Parameters')}</h2><table border="1" cellspacing="0" cellpadding="6"><tbody>${currentInputRows().map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table>`;
+        const clone = document.getElementById('managementPanel').cloneNode(true);
+        clone.querySelectorAll('[data-section]').forEach(n => { if (!secs.has(n.getAttribute('data-section'))) n.remove(); });
+        html += `<h2>${L('决策支持输出', 'Decision Support Output')}</h2>${clone.innerHTML}`;
+        if (secs.has('rules')) html += `<h2>${L('规则与参考文献', 'Rules & References')}</h2>${document.querySelector('.legend').innerHTML}<p>${document.getElementById('uiFootnote').textContent}</p>`;
+        return `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial,'Microsoft YaHei',sans-serif;line-height:1.5;color:#222}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #999;padding:6px;text-align:left;vertical-align:top}.pill,.stage-badge{display:inline-block;padding:3px 8px;border:1px solid #bbb;border-radius:10px;margin:2px;font-size:12px}.decision-card,.note-box,.warning-box,.danger-box,.drug-pool{border:1px solid #ccc;border-radius:8px;padding:8px;margin:6px 0}</style></head><body>${html}</body></html>`;
+    }
+    function downloadBlob(filename, mime, content) {
+        const blob = new Blob([content], { type: mime });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+    }
+
+    // Wire events
+    initHelpNodes();
+    refreshStaticUI();
+    updateAll();
+
+    fieldIds.forEach(id => el[id].addEventListener('change', updateAll));
+
+    document.getElementById('langZhBtn').addEventListener('click', () => {
+        if (uiLang === 'zh') return;
+        uiLang = 'zh';
+        document.getElementById('langZhBtn').classList.add('active');
+        document.getElementById('langEnBtn').classList.remove('active');
+        refreshStaticUI(); updateAll();
+    });
+    document.getElementById('langEnBtn').addEventListener('click', () => {
+        if (uiLang === 'en') return;
+        uiLang = 'en';
+        document.getElementById('langEnBtn').classList.add('active');
+        document.getElementById('langZhBtn').classList.remove('active');
+        refreshStaticUI(); updateAll();
+    });
+
+    document.getElementById('helpToggleBtn').addEventListener('click', () => {
+        helpVisible = !helpVisible;
+        document.getElementById('helpToggleBtn').classList.toggle('active-toggle', helpVisible);
+        refreshStaticUI();
+    });
+
+    document.querySelectorAll('.section-block[data-collapsible] .section-title').forEach(title => {
+        title.addEventListener('click', () => {
+            const block = title.closest('.section-block');
+            block.classList.toggle('collapsed');
+            const ch = title.querySelector('.section-chevron');
+            if (ch) ch.textContent = block.classList.contains('collapsed') ? L('展开', 'Expand') : L('折叠', 'Collapse');
+        });
+    });
+
+    document.getElementById('toggleAllSectionsBtn').addEventListener('click', () => {
+        allInputsCollapsed = !allInputsCollapsed;
+        document.querySelectorAll('.section-block[data-collapsible]').forEach(block => {
+            block.classList.toggle('collapsed', allInputsCollapsed);
+            const ch = block.querySelector('.section-chevron');
+            if (ch) ch.textContent = allInputsCollapsed ? L('展开', 'Expand') : L('折叠', 'Collapse');
+        });
+        document.getElementById('toggleAllSectionsBtn').textContent = allInputsCollapsed ? L('↕️ 展开全部输入', '↕️ Expand Inputs') : L('↕️ 折叠全部输入', '↕️ Collapse Inputs');
+    });
+
+    document.getElementById('collapseHeader').addEventListener('click', (e) => {
+        if (e.target.closest('#copyPlanBtn')) return;
+        outputExpanded = !outputExpanded;
+        document.getElementById('managementSection').classList.toggle('collapsed', !outputExpanded);
+    });
+
+    document.getElementById('copyPlanBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const txt = document.getElementById('managementPanel').innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast(L('✅ 决策支持内容已复制', '✅ Copied to clipboard')));
+        } else {
+            const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+            showToast(L('✅ 已复制（兼容模式）', '✅ Copied'));
+        }
+    });
+
+    document.querySelectorAll('.preset-chip').forEach(chip => chip.addEventListener('click', () => applyPreset(chip.getAttribute('data-preset'))));
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => applyPreset('dtc_as'));
+
+    const modal = document.getElementById('settingsModal');
+    document.getElementById('settingsBtn').addEventListener('click', () => modal.classList.add('show'));
+    document.getElementById('closeSettings').addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('show'); });
+    document.getElementById('selectAllExport').addEventListener('click', () => document.querySelectorAll('.export-opt').forEach(cb => cb.checked = true));
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+        const w = window.open('', '_blank');
+        if (!w) { window.print(); return; }
+        w.document.write(buildExportHTML()); w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+    });
+    document.getElementById('exportWordBtn').addEventListener('click', () => {
+        downloadBlob('Thyroid-TNM-Decision-Support-v2.2.0.doc', 'application/msword;charset=utf-8', buildExportHTML());
+        showToast(L('📄 已导出 Word 报告', '📄 Word exported'));
+    });
+    document.getElementById('exportExcelBtn').addEventListener('click', () => {
+        const rows = currentInputRows();
+        const tables = Array.from(document.querySelectorAll('#managementPanel table')).map(t => t.outerHTML).join('<br>');
+        const xls = `<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>${L('项目','Item')}</th><th>${L('内容','Value')}</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><br>${tables}</body></html>`;
+        downloadBlob('Thyroid-TNM-Decision-Support-v2.2.0.xls', 'application/vnd.ms-excel;charset=utf-8', xls);
+        showToast(L('📊 已导出 Excel 表格', '📊 Excel exported'));
+    });
 })();
 </script>
 </body>
